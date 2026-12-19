@@ -1,0 +1,85 @@
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.1 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.0
+- Bỏ hai lớp Esri (World Street Map, World Imagery): dịch vụ đời cũ, dùng không qua tài khoản ArcGIS,
+  không thể hiện Hoàng Sa, Trường Sa.
+- Lớp mặc định khi mở: "Bản đồ nền PV GAS" – chính là nền Offline đóng gói sẵn (GSHHG + Natural Earth
+  góc nhìn Việt Nam), chạy cả khi không có mạng; giao diện online và offline giống nhau.
+- Thêm "Ảnh vệ tinh ven bờ (Sentinel-2)": Sentinel-2 cloudless 2016 của EOX (CC BY 4.0, không cần khóa),
+  chỉ tải trong 04 khung ven bờ (Bắc Bộ; Bắc Trung Bộ; Nam Trung Bộ; Nam Bộ gồm Côn Đảo, Phú Quốc,
+  Thổ Chu, Phú Quý); ngoài khơi tự lộ nền PV GAS. Tải ô tối đa zoom 14 (độ phân giải gốc 10 m).
+- Menu lớp bản đồ còn 03 nền: Bản đồ nền PV GAS / GEBCO / Ảnh vệ tinh ven bờ.
+- Cập nhật ghi nguồn, thông báo miễn trừ, LICENSES.txt.
+- Tên bộ nhớ đệm: pvgas-pipeline-map-v1.1 -> điện thoại đã cài tự cập nhật ở lần mở kế tiếp khi có mạng.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.0 (18/12/2026)
+Hợp nhất từ v6.4 (bản sửa lỗi + nền Offline) và v6.5 (ô tọa độ con trỏ, chống bấm GPS trùng).
+
+TRIỂN KHAI
+- Tải toàn bộ tệp lên thư mục gốc GitHub Pages, ghi đè tệp cũ.
+- Tên bộ nhớ đệm: pvgas-pipeline-map-v1.0 -> điện thoại tự cập nhật ở lần mở kế tiếp khi có mạng
+  và tự xóa bộ nhớ đệm các bản v6.x cũ.
+- Mỗi lần sửa pipelines-data.js hoặc basemap-data.js phải đổi CACHE_NAME trong sw.js (vd: v1.1).
+
+AN TOÀN
+- Mất tín hiệu GPS quá 45 giây: thanh trên cùng chuyển xám nhấp nháy "MẤT TÍN HIỆU GPS",
+  tọa độ ghi "CŨ", tốc độ "--", chấm tàu xám viền đứt; chạm thanh để định vị lại.
+- Thẻ "Thêm ra Màn hình chính" nằm trên thanh nút, không che SOS; tự đóng khi vào hành lang/vùng 500 m.
+- Lần định vị đầu tiên tự đưa tàu vào giữa màn hình; khi chuyển sang vùng nguy hiểm hơn mà tàu ngoài
+  khung nhìn, bản đồ tự đưa tàu về giữa (trừ khi đang đo khoảng cách).
+- Hiển thị sai số GPS (±m); sai số > 150 m được ghi trên thanh cảnh báo.
+- Lần đầu mở khi chưa có mạng (chưa tải được thư viện bản đồ): nút SOS vẫn mở danh bạ đường dây nóng.
+
+BẢN ĐỒ NỀN OFFLINE (basemap-data.js, ~475 KB)
+- Đường bờ, đảo, cửa sông: GSHHG độ phân giải đầy đủ (đơn giản hóa ~28 m).
+- Vùng độ sâu: Natural Earth 10m (200/1000/2000/3000/4000 m). Chưa có đẳng sâu < 200 m.
+- Nằm dưới ô bản đồ online, tự lộ ra khi mất mạng; có lựa chọn "Nền Offline" trong menu lớp bản đồ.
+- Chỉ để định hướng, không dùng để dẫn đường.
+
+TÍNH NĂNG TỪ v6.5
+- Ô tọa độ con trỏ (góc dưới phải), chạm để đổi DMS / độ thập phân.
+- Chống bấm định vị trùng; tự cho bấm lại sau 15 giây nếu trình duyệt không phản hồi.
+- Bỏ qua tọa độ GPS không hợp lệ.
+
+SỬA LỖI KỸ THUẬT
+- Lỗi "Cannot access 'watchId' before initialization" khi mở lần đầu không có mạng.
+- Ô tọa độ không còn nhảy giá trị khi rê chuột vào chính ô.
+- Lưu đệm biểu tượng chọn lớp bản đồ (layers.png) cho chế độ Offline.
+
+SỬA 3 ĐIỂM CÒN TỒN (bản phát hành cuối)
+- Popup tuyến ống: ghi rõ hành vi thả neo trong phạm vi 02 hải lý; tổ chức 100–200 triệu đồng,
+  cá nhân 50–100 triệu đồng (bằng 1/2); căn cứ điểm c khoản 2 Điều 9 và Điều 5 NĐ 99/2020/NĐ-CP.
+  Theo dõi: Bộ Công Thương đã trình dự thảo nghị định thay thế NĐ 99/2020 và NĐ 17/2022 – khi ban hành
+  phải cập nhật lại popup và đổi CACHE_NAME.
+- Lưu đệm ô phao tiêu OpenSeaMap: service worker tải lại ô bằng chế độ CORS để lưu được (tối đa 150 ô);
+  nếu máy chủ không hỗ trợ CORS thì ô vẫn hiển thị bình thường, chỉ không lưu, và không thử lại.
+- manifest.json: thêm icon-192.png (192 px) và icon-maskable-512.png (logo nằm trong vùng an toàn
+  của biểu tượng Android); đạt điều kiện cài đặt PWA của Chrome.
+- Dòng bản quyền bản đồ được thu nhỏ trên điện thoại, không còn chạm logo PV GAS.
+
+VÙNG TÁC NGHIỆP, NHÃN CHỦ QUYỀN, GHI NGUỒN (bổ sung 19/12/2026)
+- Vùng tác nghiệp 09 tuyến ống: 103,8–109,3°E, 6,6–10,8°N (khung hành lang 02 hải lý
+  104,16–108,91°E, 6,94–10,42°N mở rộng thêm 20 hải lý mỗi phía). Ký hiệu phao tiêu OpenSeaMap
+  chỉ được tải trong vùng này.
+- Vùng xem bản đồ giới hạn 101,5–119,0°E, 5,0–24,0°N, zoom nhỏ nhất 5: toàn bộ đất liền Việt Nam
+  (cực Bắc 23°23'B, cực Tây 102°08'Đ, cực Nam 8°34'B), Vịnh Bắc Bộ, Biển Đông, Vịnh Thái Lan,
+  quần đảo Hoàng Sa và quần đảo Trường Sa.
+- Nền Offline mở rộng cho toàn vùng xem (~1,3 MB; nén gzip ~360 KB): chi tiết cao (~28 m) trong
+  102,5–110,6°E, 6–12°N; chi tiết vừa (~130 m) ở phần còn lại; giữ toàn bộ đảo của 2 quần đảo
+  (7 đảo Hoàng Sa, 44 đảo Trường Sa); biên giới đất liền theo Natural Earth – góc nhìn Việt Nam;
+  thêm nhãn Hà Nội, Hải Phòng, Bạch Long Vĩ, Huế, Đà Nẵng, Lý Sơn, Quy Nhơn, Nha Trang,
+  Vịnh Bắc Bộ, Vịnh Thái Lan. Tên bộ nhớ đệm đổi thành pvgas-pipeline-map-v1.0-b2.
+- Lớp nhãn luôn hiển thị trên mọi bản đồ nền (kể cả nền Offline): "QUẦN ĐẢO HOÀNG SA (Việt Nam)"
+  tại 16,5°N–112,0°E; "QUẦN ĐẢO TRƯỜNG SA (Việt Nam)" tại 9,6°N–114,0°E; "BIỂN ĐÔNG" tại 13,3°N–112,6°E.
+- Ghi nguồn: GEBCO Compilation Group (không dùng để dẫn đường); OpenSeaMap & OpenStreetMap
+  contributors (ODbL, CC BY-SA 2.0); Esri và các nhà cung cấp dữ liệu theo đúng danh sách của Esri.
+- Thông báo miễn trừ: bổ sung câu lớp GEBCO và OpenSeaMap không dùng để dẫn đường hoặc cho mục đích
+  an toàn trên biển.
+- Thêm LICENSES.txt (giấy phép thư viện và nguồn dữ liệu).
+- Nhãn địa danh của nền Offline chỉ hiện từ zoom 7 trở lên để không chồng chữ.
+
+HẠN CHẾ ĐÃ BIẾT
+- Nền Offline chưa có đường đẳng sâu < 200 m (cần lưới GEBCO để bổ sung).
+- Lớp nền Esri dùng không qua tài khoản ArcGIS: đã xử lý ở v1.1 (bỏ lớp).

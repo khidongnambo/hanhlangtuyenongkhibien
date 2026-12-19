@@ -1,0 +1,45 @@
+GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.1)
+
+Ứng dụng phi lợi nhuận, phục vụ cảnh báo an toàn hành lang tuyến ống dẫn khí biển.
+Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức. Không dùng để dẫn đường.
+
+1. THƯ VIỆN MÃ NGUỒN
+- Leaflet 1.9.4 – BSD 2-Clause License. © Volodymyr Agafonkin, © CloudMade. https://leafletjs.com
+- Turf.js 6.5.0 – MIT License. © Morgan Herlocker và cộng đồng Turf. https://turfjs.org
+
+2. BẢN ĐỒ NỀN PV GAS – MẶC ĐỊNH, CHẠY OFFLINE (basemap-data.js)
+- Đường bờ, đảo: GSHHG (Global Self-consistent, Hierarchical, High-resolution Geography Database),
+  Wessel & Smith – GNU LGPL v3.0 trở lên (bản đóng gói basemap-data-hires 2.0.0).
+  https://www.soest.hawaii.edu/pwessel/gshhg/
+- Vùng độ sâu 200/1000/2000/3000/4000 m: Natural Earth (1:10m bathymetry) – phạm vi công cộng
+  (public domain). Made with Natural Earth. https://www.naturalearthdata.com
+- Biên giới đất liền và đảo bổ sung của quần đảo Hoàng Sa, Trường Sa: Natural Earth 1:10m
+  Admin 0 – Countries, phiên bản góc nhìn Việt Nam (ne_10m_admin_0_countries_vnm) – phạm vi công cộng.
+- Dữ liệu được cắt theo khung 101,5–119,0°E, 5,0–24,0°N; đơn giản hóa ~28 m trong vùng
+  102,5–110,6°E, 6–12°N và ~130 m ở phần còn lại.
+
+3. DỊCH VỤ BẢN ĐỒ TRỰC TUYẾN
+- GEBCO Web Map Service – GEBCO Compilation Group, GEBCO Grid. Lưới GEBCO thuộc phạm vi công cộng.
+  Không dùng để dẫn đường hoặc cho mục đích an toàn trên biển. Việc sử dụng không hàm ý GEBCO, IHO
+  hay IOC xác nhận ứng dụng này. https://www.gebco.net
+- OpenSeaMap (ký hiệu phao tiêu) – © OpenSeaMap & OpenStreetMap contributors. Dữ liệu: ODbL;
+  ô bản đồ: CC BY-SA 2.0. https://www.openseamap.org – https://www.openstreetmap.org/copyright
+  Ứng dụng chỉ tải ô phao tiêu trong vùng tác nghiệp 103,8–109,3°E, 6,6–10,8°N.
+- Ảnh vệ tinh Sentinel-2 cloudless 2016 – EOX IT Services GmbH, giấy phép Creative Commons
+  Attribution 4.0 (CC BY 4.0). Ghi nguồn: "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services
+  GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)". Không cần khóa API.
+  Ứng dụng chỉ dùng bản 2016 (các bản 2018 trở về sau là CC BY-NC-SA 4.0, chỉ cho mục đích phi thương
+  mại) và chỉ tải ảnh trong 04 khung ven bờ Việt Nam, tối đa zoom 14.
+  LƯU Ý: nên xác nhận với EOX (cloudless@eox.at) việc dùng điểm cung cấp ô ảnh miễn phí
+  tiles.maps.eox.at cho ứng dụng phi lợi nhuận do doanh nghiệp vận hành.
+- Từ v1.1 đã bỏ hai lớp Esri World Street Map và World Imagery (dịch vụ ô bản đồ đời cũ, không có
+  tài khoản ArcGIS; không thể hiện Hoàng Sa, Trường Sa).
+- Không dùng bản đồ nền dựng từ dữ liệu OpenStreetMap (OSM, CARTO, Protomaps...) vì dữ liệu OSM ghi
+  tên và ranh giới hành chính Trung Quốc tại quần đảo Hoàng Sa (kiểm tra ngày 19/12/2026).
+
+4. LỚP NHÃN CHỦ QUYỀN
+- Nhãn "Quần đảo Hoàng Sa (Việt Nam)", "Quần đảo Trường Sa (Việt Nam)", "Biển Đông" do ứng dụng
+  tự hiển thị, đặt tại vị trí trung tâm tương đối của mỗi khu vực; luôn nằm trên mọi lớp bản đồ nền.
+
+5. DỮ LIỆU TUYẾN ỐNG (pipelines-data.js)
+- Thuộc Chi nhánh Khí Đông Nam Bộ – Tổng Công ty Khí Việt Nam (PV GAS).
