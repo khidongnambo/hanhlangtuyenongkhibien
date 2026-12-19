@@ -1,3 +1,90 @@
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.2 (19/12/2026) – HIỆU CHỈNH ĐƯỜNG BỜ KHU TIẾP BỜ
+
+VẤN ĐỀ
+- Đường bờ GSHHG của Bản đồ nền PV GAS lệch so với thực tế: Vũng Tàu–Long Hải lệch ~400–700 m ra phía biển
+  (trung vị 415 m, lớn nhất ~880 m tại bãi Sau); Cà Mau lệch ~300 m vào phía đất liền.
+THAY ĐỔI
+- basemap-data.js: trong dải ven bờ ±1,2 km tại Vũng Tàu–Long Hải (107,10–107,30°E, gồm cửa sông Lấp) và
+  Cà Mau (9,19–9,29°N), thay đất GSHHG bằng đường bờ tách từ ảnh Sentinel-2 cloudless 2016 (~13 m/điểm ảnh).
+  Hai đầu dải có đoạn chuyển tiếp xiên 0,9–2,7 km nối với GSHHG, không tạo bậc gãy. Dung lượng gần như không đổi.
+  Kết quả: điểm tiếp bờ chính thức Long Hải nằm ngay sau bãi cát, cách mép nước 110–145 m (trước: 682–690 m);
+  điểm tiếp bờ tuyến 9 Cà Mau cách mép nước 118 m phía biển (trước: 416 m).
+- pipelines-data.js: cắt lại vùng đệm theo đường bờ mới – lùi 100 m (Long Hải), 300 m (Cà Mau, bù sạt lở bờ biển
+  Tây sau 2016), 1.000 m ở nơi khác. Phần bỏ trên đất liền so với dữ liệu gốc: vùng 500m 0,55 + 0,02 km²;
+  hành lang 02 hải lý 15,10 + 18,65 km² (v1.9.1: 0,01 + 0,00 và 9,04 + 11,40 km²). Đã kiểm tra: phần bị cắt
+  không chạm vùng biển khơi, cách mép nước tối thiểu 105 m (Long Hải) và 300 m (Cà Mau).
+- Đường tim tuyến ống: không cắt. Cảnh báo GPS tính theo đường tim đầy đủ – không đổi.
+- Công cụ mới cong-cu/hieu_chinh_duong_bo.py (+ cong-cu/du-lieu/): tái tạo được; chạy trước cat_phan_dat_lien.py --force.
+- Bản đồ ghi nguồn Sentinel-2 cloudless 2016 © EOX (CC BY 4.0) cho phần đường bờ hiệu chỉnh.
+- Ngoài hai khu trên, đường bờ vẫn là GSHHG (có thể lệch hàng trăm mét) – chỉ dùng định hướng.
+- Hiển thị "Phiên bản v1.9.2". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.2.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.1 (19/12/2026) – SỬA LỖI AN TOÀN
+
+LỖI Ở v1.8 – v1.9
+- Đường bờ GSHHG dùng để cắt lệch ~690 m ra phía biển tại Long Hải (điểm tiếp bờ chính thức "Km 106+515 (Mũi Kỳ Vân
+  - Long Hải)" nằm sâu 682–690 m trong "đất liền" GSHHG) -> đã cắt nhầm một dải BIỂN THẬT rộng ~700 m ngay tại
+  khu vực đổ bộ (hành lang 02 hải lý, một phần vùng 500m và đoạn cuối đường tim ~0,7 km của tuyến 1, 5, 6).
+CÁCH SỬA
+- Vùng đệm: lùi đường cắt vào trong đất liền 1.000 m so với đường bờ GSHHG (SAFETY_MARGIN_M). Phần biển được giữ
+  nguyên; còn một dải hẹp trên đất liền (mép cắt cách điểm tiếp bờ chính thức ~450–480 m về phía đất liền).
+  Bỏ được 9,04 km² (Đông Nam Bộ) và 11,40 km² (Cà Mau) hành lang 02 hải lý nằm sâu trong đất liền;
+  vùng 500m gần như giữ nguyên (0,01 km²).
+- Đường tim tuyến ống: KHÔNG cắt (dữ liệu gốc kết thúc đúng tại điểm tiếp bờ chính thức); bỏ sea_coordinates.
+- Cắt lại từ dữ liệu gốc; bộ KML Google My Maps xuất lại.
+- Muốn cắt sát đường bờ thực tế cần dữ liệu đường bờ chính xác (khảo sát hoàn công khu vực tiếp bờ, bản đồ địa hình
+  tỷ lệ lớn) – xem ghi chú trong CHANGELOG.
+- Hiển thị "Phiên bản v1.9.1". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.1.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.8
+- Phần trên đất liền được CẮT SẴN TRONG pipelines-data.js (không còn tính lúc mở ứng dụng, không phụ thuộc Turf):
+  + buffer_500m, buffer_2nm: thay hình bằng phần trên biển (bỏ 1,27 + 0,03 km² vùng 500m; 17,64 + 18,96 km²
+    hành lang 02 hải lý); mô tả ghi thêm "Phần trên biển: ... km²"; thêm cờ land_clipped = true.
+  + pipeline: GIỮ NGUYÊN hình đầy đủ (cảnh báo vẫn tính theo đường tim đầy đủ); thêm sea_coordinates (các đoạn
+    trên biển, ứng dụng dùng để vẽ) và land_length_km (tuyến 1: 0,711 km; tuyến 5: 0,742 km; tuyến 6: 0,719 km).
+  + meta.land_clip: nguồn đất liền và ngày cắt.
+- Công cụ cong-cu/cat_phan_dat_lien.py (Python 3 + shapely + pyproj): chạy lại mỗi khi cập nhật pipelines-data.js
+  từ KML:  python cong-cu/cat_phan_dat_lien.py <thư mục site>   (thêm --force để cắt lại vùng đệm đã cắt).
+  Chạy lại nhiều lần không làm thay đổi dữ liệu. Không cần tải thư mục cong-cu lên GitHub Pages.
+- Hiển thị "Phiên bản v1.9". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.8 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.7
+- Không hiển thị phần đường tim tuyến ống, vùng an toàn 500m và hành lang 02 hải lý nằm trên đất liền
+  (điểm đổ bộ Long Hải – Vũng Tàu, Cà Mau...). Cắt theo cùng dữ liệu đất liền của Bản đồ nền PV GAS, tính một
+  lần khi mở ứng dụng (khoảng 10 ms trên máy tính). Áp dụng cho cả Bản đồ nền PV GAS và Ảnh vệ tinh.
+- Chỉ thay đổi HIỂN THỊ: cảnh báo vùng (500m / 02 hải lý) vẫn tính theo đường tim tuyến đầy đủ như trước.
+- Không tải được thư viện Turf hoặc dữ liệu nền: giữ nguyên hình gốc (không mất lớp tuyến ống).
+- Không cần sửa pipelines-data.js: khi cập nhật dữ liệu tuyến ống, phần trên đất liền vẫn tự được cắt.
+- Hiển thị "Phiên bản v1.8". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.8.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.7 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.6 – ỔN ĐỊNH LỚP ẢNH VỆ TINH SENTINEL-2
+- Khi chọn "Ảnh vệ tinh ven bờ": bản đồ giới hạn phóng to tối đa mức 14 (độ phân giải gốc 10 m, không vỡ hạt);
+  chuyển về Bản đồ nền PV GAS thì trả lại mức 18. Lần đầu bật có thông báo ngắn về phạm vi và độ phân giải.
+- Ô ảnh lỗi tự tải lại 1 lần sau 2,5 giây.
+- >= 5 ô ảnh lỗi liên tiếp (máy chủ EOX không phản hồi, hoặc mất mạng ở khu vực chưa lưu) -> tự chuyển về
+  Bản đồ nền PV GAS và thông báo
+  (phân biệt "máy chủ không phản hồi" và "không có mạng").
+- Service worker lưu đệm tối đa 600 ô ảnh vệ tinh đã xem (kho riêng, giữ qua các lần cập nhật) -> xem lại nhanh,
+  xem được khi mất mạng ở khu vực đã xem trước.
+- Giảm số ô tải đồng thời: chỉ tải khi thu phóng xong, giữ ít ô ngoài màn hình.
+- Hiển thị "Phiên bản v1.7". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.7.
+
+========================================================================
+
 BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.6 (19/12/2026)
 
 THAY ĐỔI SO VỚI v1.5 – TIẾT KIỆM PIN KHI CHẠY NỀN

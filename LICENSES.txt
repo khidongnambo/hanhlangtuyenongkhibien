@@ -1,4 +1,4 @@
-GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.5)
+GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.9.2)
 
 Ứng dụng phi lợi nhuận, phục vụ cảnh báo an toàn hành lang tuyến ống dẫn khí biển.
 Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức. Không dùng để dẫn đường.
@@ -17,6 +17,11 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
   Admin 0 – Countries, phiên bản góc nhìn Việt Nam (ne_10m_admin_0_countries_vnm) – phạm vi công cộng.
 - Dữ liệu được cắt theo khung 101,5–119,0°E, 5,0–24,0°N; đơn giản hóa ~28 m trong vùng
   102,5–110,6°E, 6–12°N và ~130 m ở phần còn lại.
+- (v1.9.2) Đường bờ khu tiếp bờ Vũng Tàu–Long Hải (107,10–107,30°E) và Cà Mau (104,76–104,88°E,
+  9,19–9,29°N): tách tự động từ ảnh Sentinel-2 cloudless 2016 (EOX IT Services GmbH, CC BY 4.0,
+  "Contains modified Copernicus Sentinel data 2016"), thay đường bờ GSHHG trong dải ven bờ ±1,2 km.
+  Đây là sản phẩm phái sinh – đã ghi nguồn trên bản đồ. Không sao chép, không lấy theo Google Maps/Earth.
+  Dữ liệu và công cụ tái tạo: cong-cu/hieu_chinh_duong_bo.py, cong-cu/du-lieu/.
 
 3. DỊCH VỤ BẢN ĐỒ TRỰC TUYẾN
 - Từ v1.5 đã bỏ lớp ký hiệu phao tiêu OpenSeaMap (và kho đệm ô phao tiêu trên máy người dùng).

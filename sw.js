@@ -1,4 +1,7 @@
-const CACHE_NAME = 'pvgas-pipeline-map-v1.6'; // v1.6: dừng GPS khi chạy nền để tiết kiệm pin – đổi tên để máy đã cài tải lại
+const CACHE_NAME = 'pvgas-pipeline-map-v1.9.2'; // v1.9.2: hiệu chỉnh đường bờ khu tiếp bờ theo Sentinel-2 – đổi tên để máy đã cài tải lại
+const S2_CACHE_NAME = 'pvgas-s2-tiles-v1'; // kho đệm ô ảnh vệ tinh (giữ qua các lần cập nhật)
+const MAX_S2_TILES = 600;                  // ~600 ô x 15–30 KB ≈ 10–18 MB
+let s2CorsBlocked = false;
 const NAV_TIMEOUT_MS = 3500;
 
 const CORE_ASSETS = [
@@ -19,6 +22,16 @@ const CDN_ASSETS = [
   'https://unpkg.com/leaflet@1.9.4/dist/images/layers-2x.png',
   'https://unpkg.com/@turf/turf@6/turf.min.js'
 ];
+
+async function trimS2Cache() {
+  try {
+    const cache = await caches.open(S2_CACHE_NAME);
+    const keys = await cache.keys();
+    if (keys.length > MAX_S2_TILES) {
+      await Promise.all(keys.slice(0, keys.length - MAX_S2_TILES).map((k) => cache.delete(k)));
+    }
+  } catch (e) {}
+}
 
 function fetchWithTimeout(request, ms) {
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -65,7 +78,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME) // v1.5: xóa cả kho đệm ô phao tiêu cũ (pvgas-tiles-v1)
+          .filter((k) => k !== CACHE_NAME && k !== S2_CACHE_NAME) // xóa bộ đệm bản cũ và kho ô phao tiêu cũ (pvgas-tiles-v1)
           .map((k) => caches.delete(k))
       )
     )
@@ -95,6 +108,33 @@ self.addEventListener('fetch', (event) => {
           return networkRes;
         })
         .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  // v1.7: Ô ảnh vệ tinh Sentinel-2 (EOX): ưu tiên bộ đệm trên máy; tải mới bằng CORS để lưu được (tối đa 600 ô).
+  // Bỏ tham số "?r=1" (tải lại khi lỗi) khỏi khóa lưu đệm. Lỗi mạng -> trả lỗi để ứng dụng biết mà xử lý.
+  if (reqUrl.includes('tiles.maps.eox.at/')) {
+    const key = reqUrl.replace(/[?&]r=1$/, '');
+    event.respondWith(
+      caches.open(S2_CACHE_NAME).then((c) =>
+        c.match(key).then((cached) => {
+          if (cached) return cached;
+          if (s2CorsBlocked) return fetch(event.request);
+          return fetchWithTimeout(new Request(reqUrl, { mode: 'cors', credentials: 'omit' }), 15000)
+            .then((res) => {
+              if (res && res.ok) {
+                c.put(key, res.clone()).then(trimS2Cache).catch(() => {});
+                return res;
+              }
+              return fetch(event.request);
+            })
+            .catch(() => {
+              if (self.navigator && self.navigator.onLine) s2CorsBlocked = true;
+              return fetch(event.request);
+            });
+        })
+      )
     );
     return;
   }
