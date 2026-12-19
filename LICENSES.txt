@@ -1,4 +1,4 @@
-GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.9.5)
+GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.9.8)
 
 Ứng dụng phi lợi nhuận, phục vụ cảnh báo an toàn hành lang tuyến ống dẫn khí biển.
 Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức. Không dùng để dẫn đường.

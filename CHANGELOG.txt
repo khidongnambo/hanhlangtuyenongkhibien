@@ -1,3 +1,47 @@
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.8 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.9.7
+- Tên đơn vị dưới logo PV GAS ngắt 02 dòng: "Chi nhánh Khí" / "Đông Nam Bộ®", căn giữa theo logo.
+  Khung logo gọn theo bề ngang logo: máy tính 107 px (trước ~180 px), điện thoại 88–93 px.
+  Cỡ chữ: 11,5 px (máy tính), 10,5 px (≤ 480 px), 10 px (≤ 400 px).
+- Dòng ghi nguồn bên phải được nới rộng tương ứng (ít ngắt dòng hơn; điện thoại cao 44 px thay vì 55 px).
+- Hiển thị "Phiên bản v1.9.8". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.8.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.7 (19/12/2026) – HƯỚNG DẪN SỬ DỤNG, ĐỊA CHỈ MỚI
+
+ĐỊA CHỈ CHÍNH THỨC MỚI: https://khidongnambo.github.io/hanhlangtuyenongkhibien/
+
+THAY ĐỔI SO VỚI v1.9.6
+- Nút "📖 Hướng dẫn" mở thẻ mới "📘 Sử dụng" (11 mục): bật GPS và biểu tượng tàu; ý nghĩa 4 trạng thái màu
+  (an toàn / hành lang 02 hải lý / vùng 500m / mất GPS) có hình minh họa; nút SOS; thông tin tuyến và mức phạt;
+  thanh thông số; lớp bản đồ; đo khoảng cách; tọa độ; chế độ Đêm; dùng khi không có mạng (lưu ý: không cảnh báo
+  khi chạy nền); lưu ý pháp lý. Gợi ý "Thêm vào Màn hình chính" vẫn mở thẳng thẻ iOS/Android.
+- Tiêu đề: "Hướng dẫn sử dụng & cài đặt"; 4 thẻ tự xếp 2×2 trên màn hình hẹp (≤ 440 px).
+- Đổi địa chỉ cũ khailuuvan.github.io -> khidongnambo.github.io: ảnh hướng dẫn iOS bước 1 và bước 4, hình minh họa
+  Android, hướng dẫn bật quyền vị trí trên iPhone, ảnh xem trước khi chia sẻ link (og:image), thêm og:url, canonical.
+- Gói chuyển hướng cho địa chỉ cũ (thư mục chuyen-huong-dia-chi-cu): tự chuyển link cũ sang địa chỉ mới, gỡ service
+  worker và bộ nhớ đệm của ứng dụng cũ đã cài.
+- Hiển thị "Phiên bản v1.9.7". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.7.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.6 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.9.5
+1. Vòng sóng quanh tàu đổi màu và nhịp theo mức cảnh báo (cùng ngưỡng với thanh cảnh báo):
+   - An toàn: vàng, 1,6 giây/nhịp;
+   - Hành lang an toàn 02 hải lý (≤ 3.704 m): cam, 1,2 giây/nhịp;
+   - Vùng an toàn 500m: đỏ viền trắng, 0,8 giây/nhịp, lan rộng hơn;
+   - Mất tín hiệu GPS: luôn ưu tiên – vòng cam nét đứt, đứng yên (kể cả khi đang trong vùng 500m).
+   Hoạt động cả ở chế độ Đêm; tắt nhấp nháy khi thiết bị bật "giảm chuyển động" hoặc ứng dụng chạy nền.
+2. Biểu tượng tàu về cỡ VỪA: 40 px (v1.9.4: 34 px; v1.9.5: 46 px).
+- Dữ liệu tuyến ống, vùng đệm không đổi (bộ KML v1.9.4 vẫn dùng được).
+- Hiển thị "Phiên bản v1.9.6". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.6.
+
+========================================================================
+
 BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.5 (19/12/2026) – BIỂU TƯỢNG TÀU NỔI BẬT
 
 THAY ĐỔI SO VỚI v1.9.4
