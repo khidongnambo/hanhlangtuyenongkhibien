@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pvgas-pipeline-map-v1.9.8'; // v1.9.8: tên đơn vị dưới logo 02 dòng – đổi tên để máy đã cài tải lại
+const CACHE_NAME = 'pvgas-pipeline-map-v1.10.1'; // v1.10.1: mọi tệp cùng một cấp (không thư mục con) – đổi tên để máy đã cài tải lại
 const S2_CACHE_NAME = 'pvgas-s2-tiles-v1'; // kho đệm ô ảnh vệ tinh (giữ qua các lần cập nhật)
 const MAX_S2_TILES = 600;                  // ~600 ô x 15–30 KB ≈ 10–18 MB
 let s2CorsBlocked = false;
@@ -13,14 +13,19 @@ const CORE_ASSETS = [
   './logo-pvgas.jpg',
   './apple-touch-icon.png',
   './icon-192.png',
-  './icon-maskable-512.png'
-];
-const CDN_ASSETS = [
-  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-  'https://unpkg.com/leaflet@1.9.4/dist/images/layers.png',
-  'https://unpkg.com/leaflet@1.9.4/dist/images/layers-2x.png',
-  'https://unpkg.com/@turf/turf@6/turf.min.js'
+  './icon-maskable-512.png',
+  // thư viện bản đồ đóng gói kèm + ảnh hướng dẫn (v1.10.1: cùng cấp thư mục gốc, không thư mục con)
+  './leaflet.js',
+  './leaflet.css',
+  './leaflet-layers.png',
+  './leaflet-layers-2x.png',
+  './huong-dan-ios-1.jpg',
+  './huong-dan-ios-2.jpg',
+  './huong-dan-ios-3.jpg',
+  './huong-dan-ios-4.jpg',
+  './huong-dan-gmaps-1.jpg',
+  './huong-dan-gmaps-2.jpg',
+  './huong-dan-gmaps-3.jpg'
 ];
 
 async function trimS2Cache() {
@@ -58,16 +63,7 @@ function fetchWithTimeout(request, ms) {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
-      await Promise.allSettled(
-        CDN_ASSETS.map((url) =>
-          fetch(url, { mode: 'cors' })
-            .then((res) => {
-              if (res && res.ok) return cache.put(url, res);
-            })
-            .catch(() => {})
-        )
-      );
+      await cache.addAll(CORE_ASSETS);   // v1.9.9: mọi tệp cốt lõi cùng nguồn – cài đặt thành công là chạy offline đầy đủ
     })
   );
   self.skipWaiting();
@@ -148,7 +144,7 @@ self.addEventListener('fetch', (event) => {
           if (
             networkRes &&
             networkRes.status === 200 &&
-            (reqUrl.startsWith(self.location.origin) || reqUrl.includes('unpkg.com'))
+            reqUrl.startsWith(self.location.origin)
           ) {
             const copy = networkRes.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});

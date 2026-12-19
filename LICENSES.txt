@@ -1,11 +1,12 @@
-GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.9.8)
+GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.10.1)
 
 Ứng dụng phi lợi nhuận, phục vụ cảnh báo an toàn hành lang tuyến ống dẫn khí biển.
 Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức. Không dùng để dẫn đường.
 
 1. THƯ VIỆN MÃ NGUỒN
 - Leaflet 1.9.4 – BSD 2-Clause License. © Volodymyr Agafonkin, © CloudMade. https://leafletjs.com
-- Turf.js 6.5.0 – MIT License. © Morgan Herlocker và cộng đồng Turf. https://turfjs.org
+  (đóng gói kèm ứng dụng: leaflet.js, leaflet.css, leaflet-layers*.png; giấy phép: leaflet-LICENSE.txt)
+- Từ v1.9.9 không còn dùng Turf.js (khoảng cách tính bằng hàm tự viết).
 
 2. BẢN ĐỒ NỀN PV GAS – MẶC ĐỊNH, CHẠY OFFLINE (basemap-data.js)
 - Đường bờ, đảo: GSHHG (Global Self-consistent, Hierarchical, High-resolution Geography Database),
