@@ -33,6 +33,10 @@
 
     /* Thanh cảnh báo trên cùng - sắc nét, tách khỏi vùng tai thỏ/thanh trạng thái điện thoại */
     #alert-banner {
+      /* v1.2: cố định ở đỉnh màn hình. Safari iOS 26 lấy màu nền đặc của phần tử fixed ở đỉnh để tô vùng thanh trạng thái,
+         thay cho lớp mờ (scroll edge effect) vốn làm nhòe chữ khi thanh cảnh báo nằm trong luồng trang. */
+      position: fixed; top: 0; left: 0; right: 0;
+      transform: translateZ(0); -webkit-transform: translateZ(0);
       padding-top: calc(10px + env(safe-area-inset-top, 0px));
       padding-bottom: 10px;
       padding-left: calc(12px + env(safe-area-inset-left, 0px));
@@ -62,6 +66,8 @@
     }
 
     /* Khung chứa bản đồ & thanh đo (tách biệt để chế độ Đêm không làm đảo màu thanh đo) */
+    /* v1.2: khoảng trống giữ chỗ đúng bằng chiều cao thanh cảnh báo (JS đồng bộ bằng ResizeObserver) */
+    #alert-banner-spacer { flex: 0 0 auto; height: calc(42px + env(safe-area-inset-top, 0px)); }
     #map-wrap { position: relative; flex: 1; width: 100%; min-height: 0; display: flex; }
     #map { flex: 1; width: 100%; height: 100%; min-height: 0; background: #cfe3f1; }
     /* v6.4: nhãn địa danh của bản đồ nền Offline */
@@ -742,6 +748,7 @@
       user-select: none;
       -webkit-user-select: none;
     }
+    .cursor-coords-control .cc-depth { color: #075985; font-size: 0.95em; margin-top: 1px; }
     .cursor-coords-control:hover {
       background: #ffffff;
     }
@@ -770,6 +777,27 @@
 <body>
 
   <div id="alert-banner">AN TOÀN - Đang tải 09 tuyến ống biển...</div>
+  <div id="alert-banner-spacer" aria-hidden="true"></div>
+  <script>
+    // v1.2: đồng bộ chiều cao khoảng giữ chỗ với thanh cảnh báo cố định (nội dung thanh thay đổi 1–3 dòng)
+    (function () {
+      const banner = document.getElementById('alert-banner');
+      const spacer = document.getElementById('alert-banner-spacer');
+      let lastH = -1;
+      function sync() {
+        const h = Math.ceil(banner.getBoundingClientRect().height);
+        if (h > 0 && h !== lastH) {
+          lastH = h;
+          spacer.style.height = h + 'px';
+          window.dispatchEvent(new Event('pvgas-banner-resize'));
+        }
+      }
+      if (window.ResizeObserver) new ResizeObserver(sync).observe(banner);
+      window.addEventListener('resize', sync);
+      window.addEventListener('orientationchange', () => setTimeout(sync, 300));
+      sync();
+    })();
+  </script>
   <div id="map-wrap">
     <div id="map"></div>
     <div id="measure-bar" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()">
@@ -790,7 +818,7 @@
   <div id="bottom-dock">
     <div id="hud">
       <div class="hud-box">
-        <div class="hud-label" id="lbl-coords">Tọa độ (WGS84)</div>
+        <div class="hud-label" id="lbl-coords">🚢 Tàu của bạn (WGS84)</div>
         <div class="hud-val" id="val-coords">--</div>
       </div>
       <div class="hud-box">
@@ -1072,9 +1100,9 @@
       <p>Ứng dụng hiển thị hệ thống <b>09 tuyến ống dẫn khí biển PV GAS</b> cùng <b>Vùng an toàn 500m</b> và <b>Hành lang an toàn tuyến ống dẫn khí biển 02 Hải lý</b>, hỗ trợ hoạt động cả khi mất sóng ngoài khơi.</p>
       <p>Dữ liệu chỉ mang tính chất hỗ trợ phòng ngừa mất an ninh, an toàn đường ống dẫn khí biển của Tổng Công ty Khí Việt Nam - PVGAS, <b>không thay thế hải đồ điện tử (ENC)</b> và các thiết bị hàng hải chính thức theo quy định.</p>
       <p>Ứng dụng dùng <b>Bản đồ nền PV GAS</b> đóng gói sẵn, chạy cả khi mất mạng (đường bờ GSHHG, biên giới đất liền và vùng độ sâu Natural Earth từ 200 m; phủ toàn bộ đất liền, vùng biển Việt Nam và hai quần đảo Hoàng Sa, Trường Sa) – chỉ để định hướng, <b>không dùng để dẫn đường</b>.</p>
-      <p>Lớp độ sâu <b>GEBCO</b> và ký hiệu phao tiêu <b>OpenSeaMap</b> chỉ để tham khảo, <b>không dùng để dẫn đường hoặc cho mục đích an toàn trên biển</b>. Ký hiệu phao tiêu chỉ hiển thị trong vùng tác nghiệp 09 tuyến ống. Ảnh vệ tinh <b>Sentinel-2 cloudless 2016</b> (EOX) chỉ hiển thị ven bờ, có thể không phản ánh hiện trạng mới nhất.</p>
+      <p>Lớp độ sâu <b>GEBCO</b> và ký hiệu phao tiêu <b>OpenSeaMap</b> chỉ để tham khảo, <b>không dùng để dẫn đường hoặc cho mục đích an toàn trên biển</b>. Ký hiệu phao tiêu chỉ hiển thị trong vùng tác nghiệp 09 tuyến ống. Ảnh vệ tinh <b>Sentinel-2 cloudless 2016</b> (EOX) chỉ hiển thị ven bờ, có thể không phản ánh hiện trạng mới nhất. Khi bật lớp GEBCO, ô tọa độ con trỏ hiển thị <b>độ sâu tham khảo</b> (khoảng độ sâu Natural Earth) – không dùng để dẫn đường hoặc thả neo.</p>
       <button id="btn-accept-disclaimer">Tôi hiểu và Đồng ý</button>
-      <div class="app-version" id="app-version">Phiên bản v1.1 · 19/12/2026</div>
+      <div class="app-version" id="app-version">Phiên bản v1.2 · 19/12/2026</div>
     </div>
   </div>
 
@@ -1105,7 +1133,7 @@
     // =========================================================================
     // BỘ ĐẾM LƯỢT TRUY CẬP NGẦM (ONLINE + OFFLINE) - CHỈ QUẢN TRỊ XEM TRÊN SHEETS
     // Dán đường link Web App của Google Apps Script vào giữa dấu nháy kép bên dưới:
-    const APP_VERSION = 'v1.1'; // phiên bản ứng dụng (đổi cùng CACHE_NAME trong sw.js)
+    const APP_VERSION = 'v1.2'; // phiên bản ứng dụng (đổi cùng CACHE_NAME trong sw.js)
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxMkH0z95k8oA4XNlMBfwizw-Dv06tPrXJ010hhgaENUMZDU1ghrrV1-vU23Tj-Nha5SA/exec";
     // =========================================================================
     (function initSilentAnalytics() {
@@ -1644,17 +1672,97 @@
       return `${d}°${m}'${s}"${dir}`;
     }
 
+    // v1.2: TRA ĐỘ SÂU TẠI VỊ TRÍ CON TRỎ (hiển thị khi bật lớp GEBCO). Chạy hoàn toàn Offline:
+    //  - Nếu có lưới độ sâu đóng gói sẵn (window.DEPTH_GRID, tệp depth-data.js dựng từ GEBCO) -> giá trị nội suy (m).
+    //  - Nếu chưa có -> khoảng độ sâu từ các vùng độ sâu Natural Earth của bản đồ nền (< 200 m, 200–1.000 m...).
+    let depthIndex = null;
+    function ringContains(ring, x, y) {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    function buildDepthIndex() {
+      const bm = window.BASEMAP_DATA;
+      depthIndex = { polys: [], bbox: null };
+      if (!bm || !bm.features) return;
+      depthIndex.bbox = bm.bbox || [101.5, 5.0, 119.0, 24.0];
+      bm.features.forEach(f => {
+        const k = f.properties.k;
+        if (k !== 'depth' && k !== 'land') return;
+        const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+        polys.forEach(rings => {
+          let w = 1e9, so = 1e9, e = -1e9, n = -1e9;
+          rings[0].forEach(c => { if (c[0] < w) w = c[0]; if (c[0] > e) e = c[0]; if (c[1] < so) so = c[1]; if (c[1] > n) n = c[1]; });
+          depthIndex.polys.push({ k, d: k === 'depth' ? f.properties.d : 0, rings, bb: [w, so, e, n] });
+        });
+      });
+    }
+    function polyContains(pg, x, y) {
+      if (x < pg.bb[0] || x > pg.bb[2] || y < pg.bb[1] || y > pg.bb[3]) return false;
+      if (!ringContains(pg.rings[0], x, y)) return false;
+      for (let h = 1; h < pg.rings.length; h++) if (ringContains(pg.rings[h], x, y)) return false;
+      return true;
+    }
+    let depthGridCache = null;
+    function gridDepthAt(lat, lng) {
+      const g = window.DEPTH_GRID;
+      if (!g || !g.data) return null;
+      if (!depthGridCache) {
+        const bin = atob(g.data), buf = new ArrayBuffer(bin.length), u8 = new Uint8Array(buf);
+        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        depthGridCache = new Int16Array(buf);
+      }
+      const fx = (lng - g.lon0) / g.dlon, fy = (lat - g.lat0) / g.dlat; // hàng 0 = phía Nam
+      if (fx < 0 || fy < 0 || fx > g.w - 1 || fy > g.h - 1) return null;
+      const x0 = Math.floor(fx), y0 = Math.floor(fy), x1 = Math.min(x0 + 1, g.w - 1), y1 = Math.min(y0 + 1, g.h - 1);
+      const tx = fx - x0, ty = fy - y0, v = (x, y) => depthGridCache[y * g.w + x];
+      const z = (v(x0, y0) * (1 - tx) + v(x1, y0) * tx) * (1 - ty) + (v(x0, y1) * (1 - tx) + v(x1, y1) * tx) * ty;
+      return z; // âm = dưới mực nước biển
+    }
+    function depthTextAt(lat, lng) {
+      const z = gridDepthAt(lat, lng);
+      if (z !== null) {
+        if (z >= 0) return 'Đất liền / bãi cạn';
+        return `Độ sâu ≈ ${Math.round(-z).toLocaleString('vi-VN')} m (GEBCO)`;
+      }
+      if (!depthIndex) buildDepthIndex();
+      const bb = depthIndex.bbox;
+      if (!bb || lng < bb[0] || lng > bb[2] || lat < bb[1] || lat > bb[3]) return null;
+      let deepest = 0;
+      for (const pg of depthIndex.polys) {
+        if (pg.k === 'land' && polyContains(pg, lng, lat)) return 'Đất liền';
+        if (pg.k === 'depth' && pg.d > deepest && polyContains(pg, lng, lat)) deepest = pg.d;
+      }
+      const band = { 0: '< 200 m', 200: '200 – 1.000 m', 1000: '1.000 – 2.000 m', 2000: '2.000 – 3.000 m', 3000: '3.000 – 4.000 m', 4000: '> 4.000 m' };
+      return `Độ sâu: ${band[deepest] || '> ' + deepest + ' m'}`;
+    }
+    let depthReadoutOn = false; // bật khi lớp GEBCO đang là bản đồ nền (đặt trong sự kiện baselayerchange)
+    const isDepthReadoutOn = () => depthReadoutOn;
+
     function updateCursorCoordsDisplay(latlng) {
       if (!cursorCoordsEl || !latlng) return;
       const p = typeof latlng.wrap === 'function' ? latlng.wrap() : latlng;
       if (!isFinite(p.lat) || !isFinite(p.lng)) return;
       lastCursorLatLng = p;
+      let coordText;
       if (cursorCoordsMode === 'dd') {
         const latDir = p.lat >= 0 ? 'N' : 'S';
         const lngDir = p.lng >= 0 ? 'E' : 'W';
-        cursorCoordsEl.innerText = `⌖ ${Math.abs(p.lat).toFixed(5)}°${latDir}, ${Math.abs(p.lng).toFixed(5)}°${lngDir}`;
+        coordText = `⌖ ${Math.abs(p.lat).toFixed(5)}°${latDir}, ${Math.abs(p.lng).toFixed(5)}°${lngDir}`;
       } else {
-        cursorCoordsEl.innerText = `⌖ ${formatCursorDMS(p.lat, true)} ${formatCursorDMS(p.lng, false)}`;
+        coordText = `⌖ ${formatCursorDMS(p.lat, true)} ${formatCursorDMS(p.lng, false)}`;
+      }
+      const depthText = isDepthReadoutOn() ? depthTextAt(p.lat, p.lng) : null;
+      if (depthText) {
+        cursorCoordsEl.innerHTML = '';
+        const l1 = document.createElement('div'); l1.textContent = coordText;
+        const l2 = document.createElement('div'); l2.className = 'cc-depth'; l2.textContent = '≋ ' + depthText;
+        cursorCoordsEl.appendChild(l1); cursorCoordsEl.appendChild(l2);
+      } else {
+        cursorCoordsEl.textContent = coordText;
       }
     }
 
@@ -1829,8 +1937,8 @@
 
     const baseMaps = {
       "🗺️ Bản đồ nền PV GAS (chạy cả khi không có mạng)": offlineBaseOnly,
-      "🌊 GEBCO Web Map (Độ sâu biển)": gebcoBase,
-      "🛰️ Ảnh vệ tinh ven bờ (Sentinel-2)": satelliteBase
+      "🛰️ Ảnh vệ tinh ven bờ (Sentinel-2)": satelliteBase,
+      "🌊 GEBCO Web Map (Độ sâu biển)": gebcoBase
     };
     const overlayMaps = {
       "⚓ Phao tiêu hàng hải (OpenSeaMap)": seaMarks,
@@ -1842,6 +1950,10 @@
       "🔵 Cọc KP chia đều (5-10km)": layerKPCalc
     };
     L.control.layers(baseMaps, overlayMaps, { collapsed: true }).addTo(map);
+    // v1.2: bật/tắt dòng độ sâu ngay khi đổi bản đồ nền
+    map.on('baselayerchange', (e) => { depthReadoutOn = (e.layer === gebcoBase); updateCursorCoordsDisplay(lastCursorLatLng); });
+    // v1.2: thanh cảnh báo cố định đổi chiều cao (1–3 dòng) -> bản đồ tính lại kích thước
+    window.addEventListener('pvgas-banner-resize', () => { map.invalidateSize(); if (typeof positionInstallCallout === 'function') positionInstallCallout(); });
 
     // Icon Google Maps kèm nhãn "Google Maps" đặt ngay phía dưới Icon Layers (góc trên bên phải)
     const GOOGLE_MAPS_URL = "https://www.google.com/maps/d/edit?mid=1qC55WXTnw55684LgirrN5vBfy888YDE&usp=sharing";
@@ -2297,7 +2409,7 @@
       const lblCoords = document.getElementById('lbl-coords');
       if (lblCoords) {
         lblCoords.innerText = (typeof lastFixAccuracy === 'number' && isFinite(lastFixAccuracy))
-          ? `Tọa độ WGS84 · ±${Math.round(lastFixAccuracy)} m` : 'Tọa độ (WGS84)';
+          ? `🚢 Tàu của bạn · ±${Math.round(lastFixAccuracy)} m` : '🚢 Tàu của bạn (WGS84)';
       }
       document.getElementById('val-coords').classList.remove('stale');
 
@@ -2528,7 +2640,7 @@
       const metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) metaTheme.setAttribute('content', '#475569');
       const lblCoords = document.getElementById('lbl-coords');
-      if (lblCoords) lblCoords.innerText = `Tọa độ CŨ (${formatAge(age)} trước)`;
+      if (lblCoords) lblCoords.innerText = `🚢 Tàu của bạn – CŨ (${formatAge(age)} trước)`;
       document.getElementById('val-coords').classList.add('stale');
       document.getElementById('val-speed').innerText = '-- hải lý/h';
       if (boatMarker) boatMarker.setStyle({ fillColor: '#94a3b8', color: '#f59e0b', dashArray: '3,3' });

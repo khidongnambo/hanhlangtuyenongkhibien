@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pvgas-pipeline-map-v1.1'; // v1.1: bỏ lớp Esri, nền PV GAS mặc định, ảnh vệ tinh Sentinel-2 – đổi tên để máy đã cài tải lại
+const CACHE_NAME = 'pvgas-pipeline-map-v1.2'; // v1.2: thanh cảnh báo cố định (iOS 26), độ sâu tại con trỏ, nhãn "Tàu của bạn" – đổi tên để máy đã cài tải lại
 const TILE_CACHE_NAME = 'pvgas-tiles-v1';
 const MAX_TILE_ENTRIES = 150;
 const NAV_TIMEOUT_MS = 3500;

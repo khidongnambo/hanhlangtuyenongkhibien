@@ -1,4 +1,4 @@
-GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.1)
+GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.2)
 
 Ứng dụng phi lợi nhuận, phục vụ cảnh báo an toàn hành lang tuyến ống dẫn khí biển.
 Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức. Không dùng để dẫn đường.
@@ -25,6 +25,10 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
 - OpenSeaMap (ký hiệu phao tiêu) – © OpenSeaMap & OpenStreetMap contributors. Dữ liệu: ODbL;
   ô bản đồ: CC BY-SA 2.0. https://www.openseamap.org – https://www.openstreetmap.org/copyright
   Ứng dụng chỉ tải ô phao tiêu trong vùng tác nghiệp 103,8–109,3°E, 6,6–10,8°N.
+- Độ sâu tại con trỏ (v1.2, khi bật lớp GEBCO): tra offline từ vùng độ sâu Natural Earth trong basemap-data.js
+  (< 200 / 200–1.000 / 1.000–2.000 / 2.000–3.000 / 3.000–4.000 / > 4.000 m). Dịch vụ GEBCO WMS không trả giá trị
+  độ sâu theo điểm (đã thử GetFeatureInfo ngày 19/12/2026). Có sẵn cơ chế đọc lưới độ sâu GEBCO đóng gói
+  (depth-data.js) khi đơn vị cung cấp tệp lưới GEBCO cho vùng tác nghiệp.
 - Ảnh vệ tinh Sentinel-2 cloudless 2016 – EOX IT Services GmbH, giấy phép Creative Commons
   Attribution 4.0 (CC BY 4.0). Ghi nguồn: "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services
   GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)". Không cần khóa API.
