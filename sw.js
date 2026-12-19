@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pvgas-pipeline-map-v1.9.2'; // v1.9.2: hiệu chỉnh đường bờ khu tiếp bờ theo Sentinel-2 – đổi tên để máy đã cài tải lại
+const CACHE_NAME = 'pvgas-pipeline-map-v1.9.5'; // v1.9.5: biểu tượng tàu nổi bật – đổi tên để máy đã cài tải lại
 const S2_CACHE_NAME = 'pvgas-s2-tiles-v1'; // kho đệm ô ảnh vệ tinh (giữ qua các lần cập nhật)
 const MAX_S2_TILES = 600;                  // ~600 ô x 15–30 KB ≈ 10–18 MB
 let s2CorsBlocked = false;

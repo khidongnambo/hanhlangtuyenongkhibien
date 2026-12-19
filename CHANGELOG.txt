@@ -1,3 +1,51 @@
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.5 (19/12/2026) – BIỂU TƯỢNG TÀU NỔI BẬT
+
+THAY ĐỔI SO VỚI v1.9.4
+- Biểu tượng tàu to hơn (46 px, trước 34 px), thân VÀNG viền xanh đen + quầng trắng + bóng đổ: nổi trên nền đất,
+  biển, vùng 500m (đỏ), hành lang 02 hải lý và nền tối.
+- Hai vòng sóng vàng lan tỏa liên tục quanh tàu (1,6 giây/nhịp) để dễ tìm vị trí tàu trên bản đồ; tự tắt hiệu ứng
+  khi thiết bị bật "giảm chuyển động" và khi ứng dụng chạy nền.
+- Vạch hướng đi (nét đứt) phía trước mũi tàu; ẩn khi chưa xác định được hướng.
+- Mất tín hiệu GPS: tàu xám, viền cam nét đứt, vòng tròn cam đứng yên (không nhấp nháy).
+- Chế độ Đêm: bộ lọc màu áp theo từng lớp bản đồ (giao diện như cũ), riêng tàu nằm ở lớp riêng không bị đảo màu
+  -> tàu vẫn vàng sáng ban đêm. Tàu vẫn không chặn thao tác nhấp vào tuyến ống bên dưới.
+- Dữ liệu tuyến ống, vùng đệm không đổi (bộ KML v1.9.4 vẫn dùng được).
+- Hiển thị "Phiên bản v1.9.5". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.5.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.4 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.9.3
+- Bản đồ nền offline, khu tiếp bờ Long Hải: theo đối chiếu của người dùng, đường bờ (nét đen) được LÙI VÀO TRONG
+  100 m trên đoạn bờ có hành lang 02 hải lý (khoảng 107,21–107,30°E), chuyển tiếp dần về 0 trong 1 km ở hai đầu.
+  Đường bờ mới trùng nét đứt mép hành lang của v1.9.2 (lệch trung bình 1,5 m, 95% điểm < 2,8 m).
+- Vùng 500m và hành lang 02 hải lý cắt sát đường bờ mới (biên 0 m): mép vùng đệm trùng nét bờ, không còn phần trên
+  đất liền. So với v1.9.3, vùng đệm giữ thêm dải biển ven bờ ~100 m (hướng an toàn hơn).
+- Điểm tiếp bờ chính thức cách mép bờ mới 8–40 m về phía đất liền (v1.9.3: 110–145 m).
+- Công cụ: hieu_chinh_duong_bo.py hỗ trợ "inland_offset" (lùi đường bờ trong một vùng, có chuyển tiếp) – cấu hình
+  trong cong-cu/du-lieu/duong-bo-sentinel2-khu-tiep-bo.geojson.
+- Hiển thị "Phiên bản v1.9.4". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.4. Bộ KML xuất lại.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.3 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.9.2
+1. Khu tiếp bờ Long Hải: vùng 500m và hành lang 02 hải lý cắt SÁT đường bờ (biên 0 m, trước là 100 m) – nét đứt
+   vùng đệm trùng nét đường bờ (lệch trung bình 0,02 m); không còn dải vùng đệm trên đất liền (trước 0,13 + 0,88 km²).
+   Đã kiểm tra: phần cắt không chạm biển khơi. Cà Mau giữ biên 300 m (bù sạt lở bờ biển Tây sau 2016).
+   Cắt lại từ dữ liệu gốc (chưa cắt) để không cộng dồn sai số.
+2. Vị trí tàu: thay chấm tròn xanh bằng BIỂU TƯỢNG TÀU (nhìn từ trên xuống), mũi tàu chỉ hướng đi:
+   - Ưu tiên hướng (heading) do GPS trả về khi tàu chạy ≥ ~1 hải lý/h;
+   - nếu không có, tự tính từ 2 vị trí khi tàu đã dịch chuyển ≥ 20 m (và ≥ sai số GPS, tối đa 60 m);
+   - đứng yên / nhiễu GPS: giữ hướng cũ, không xoay lung tung; chưa rõ hướng: mũi tàu chỉ Bắc;
+   - mất tín hiệu GPS: tàu chuyển màu xám, viền cam nét đứt (như chấm cũ);
+   - biểu tượng không chặn thao tác nhấp vào tuyến ống bên dưới.
+- Hiển thị "Phiên bản v1.9.3". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.9.3. Bộ KML Google My Maps xuất lại.
+
+========================================================================
+
 BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.9.2 (19/12/2026) – HIỆU CHỈNH ĐƯỜNG BỜ KHU TIẾP BỜ
 
 VẤN ĐỀ

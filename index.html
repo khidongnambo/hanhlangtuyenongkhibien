@@ -79,6 +79,30 @@
     #map { flex: 1; width: 100%; height: 100%; min-height: 0; background: #cfe3f1; }
     /* v6.4: nhãn địa danh của bản đồ nền Offline */
     .offline-label { background: transparent; border: none; }
+    /* v1.9.5: biểu tượng tàu NỔI BẬT – thân vàng viền xanh đen + quầng trắng, vòng sóng lan tỏa, vạch hướng đi */
+    .boat-icon { background: transparent; border: none; overflow: visible; }
+    .boat-icon .boat-wrap { position: relative; width: 46px; height: 46px; }
+    .boat-icon .boat-pulse { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+      border-radius: 50%; border: 3px solid #f59e0b; background: rgba(250, 204, 21, .28); pointer-events: none;
+      animation: boatPulse 1.6s ease-out infinite; }
+    .boat-icon .boat-pulse.p2 { animation-delay: .8s; }
+    @keyframes boatPulse { 0% { transform: scale(.55); opacity: .95; } 100% { transform: scale(2.1); opacity: 0; } }
+    .boat-icon .boat-rot { position: absolute; left: 0; top: 0; width: 46px; height: 46px; transition: transform .4s ease-out;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+    .boat-icon svg { width: 46px; height: 46px; display: block; overflow: visible; }
+    .boat-icon .boat-halo { fill: none; stroke: #ffffff; stroke-width: 4.2; stroke-linejoin: round; }
+    .boat-icon .boat-hull { fill: #facc15; stroke: #0f172a; stroke-width: 1.6; stroke-linejoin: round; }
+    .boat-icon .boat-cabin { fill: #0f172a; }
+    .boat-icon .boat-bow { stroke: #0f172a; stroke-width: 1.8; stroke-linecap: round; }
+    .boat-icon .boat-course { stroke: #0f172a; stroke-width: 1.6; stroke-dasharray: 2.2 1.8; stroke-linecap: round; }
+    .boat-icon .boat-course-halo { stroke: #ffffff; stroke-width: 3.6; stroke-linecap: round; }
+    .boat-icon.no-heading .boat-course, .boat-icon.no-heading .boat-course-halo { display: none; }
+    .boat-icon.boat-stale .boat-hull { fill: #94a3b8; stroke: #f59e0b; stroke-dasharray: 3 2; }
+    .boat-icon.boat-stale .boat-cabin, .boat-icon.boat-stale .boat-bow { fill: #475569; stroke: #475569; }
+    .boat-icon.boat-stale .boat-pulse { animation: none; opacity: .7; transform: scale(1.25); border: 2px dashed #f59e0b; background: rgba(148,163,184,.25); }
+    .boat-icon.boat-stale .boat-pulse.p2 { display: none; }
+    .boat-icon.boat-stale .boat-course, .boat-icon.boat-stale .boat-course-halo { display: none; }
+    @media (prefers-reduced-motion: reduce) { .boat-icon .boat-pulse { animation: none; transform: scale(1.35); opacity: .6; } .boat-icon .boat-pulse.p2 { display: none; } }
     /* v1.0: lớp nhãn Hoàng Sa, Trường Sa, Biển Đông (luôn hiển thị, nằm trên mọi lớp bản đồ nền) */
     .app-version { margin-top: 10px; font-size: 11px; color: #64748b; text-align: center; }
     /* v1.3: khung trích dẫn mức xử phạt trong popup tuyến ống */
@@ -99,7 +123,13 @@
     .sovereignty-label.sea div { color: #1d4ed8; font-style: italic; font-size: 17px; letter-spacing: 3px; font-weight: 800; }
     .offline-label.sea span { font-style: italic; color: #1e40af; font-weight: 700; letter-spacing: 1px; }
     .offline-label span { display: inline-block; transform: translate(-50%, -50%); font-size: 11px; font-weight: 700; color: #374151; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
-    body.night-mode #map { filter: invert(92%) hue-rotate(180deg) brightness(78%) contrast(112%); }
+    /* v1.9.5: Chế độ Đêm – lọc màu từng lớp của bản đồ (kết quả như lọc cả khung), riêng lớp biểu tượng tàu
+       (boatPane) KHÔNG lọc để tàu giữ màu vàng sáng nổi bật cả ban đêm. #0d1c26 = nền #cfe3f1 sau bộ lọc. */
+    body.night-mode #map { background: #0d1c26; }
+    body.night-mode #map .leaflet-map-pane > .leaflet-pane:not(.leaflet-boat-pane),
+    body.night-mode #map .leaflet-map-pane > .leaflet-proxy,
+    body.night-mode #map .leaflet-control-container > .leaflet-top,
+    body.night-mode #map .leaflet-control-container > .leaflet-bottom { filter: invert(92%) hue-rotate(180deg) brightness(78%) contrast(112%); }
 
     /* Thanh điều khiển & thông số hợp nhất gọn nhẹ */
     #bottom-dock {
@@ -1118,7 +1148,7 @@
       <p>Ứng dụng dùng <b>Bản đồ nền PV GAS</b> đóng gói sẵn, chạy cả khi mất mạng (đường bờ GSHHG – riêng khu tiếp bờ Vũng Tàu–Long Hải và Cà Mau hiệu chỉnh theo ảnh Sentinel-2 2016; biên giới đất liền và vùng độ sâu Natural Earth từ 200 m; phủ toàn bộ đất liền, vùng biển Việt Nam và hai quần đảo Hoàng Sa, Trường Sa) – chỉ để định hướng, <b>không dùng để dẫn đường</b>.</p>
       <p>Ảnh vệ tinh <b>Sentinel-2 cloudless 2016</b> (EOX) chỉ hiển thị ven bờ, có thể không phản ánh hiện trạng mới nhất.</p>
       <button id="btn-accept-disclaimer">Tôi hiểu và Đồng ý</button>
-      <div class="app-version" id="app-version">Phiên bản v1.9.2 · 19/12/2026</div>
+      <div class="app-version" id="app-version">Phiên bản v1.9.5 · 19/12/2026</div>
     </div>
   </div>
 
@@ -1149,7 +1179,7 @@
     // =========================================================================
     // BỘ ĐẾM LƯỢT TRUY CẬP NGẦM (ONLINE + OFFLINE) - CHỈ QUẢN TRỊ XEM TRÊN SHEETS
     // Dán đường link Web App của Google Apps Script vào giữa dấu nháy kép bên dưới:
-    const APP_VERSION = 'v1.9.2'; // phiên bản ứng dụng (đổi cùng CACHE_NAME trong sw.js)
+    const APP_VERSION = 'v1.9.5'; // phiên bản ứng dụng (đổi cùng CACHE_NAME trong sw.js)
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxMkH0z95k8oA4XNlMBfwizw-Dv06tPrXJ010hhgaENUMZDU1ghrrV1-vU23Tj-Nha5SA/exec";
     // =========================================================================
     (function initSilentAnalytics() {
@@ -1958,6 +1988,8 @@
     let selectedRouteId = null;
     let routesMeta = [];
     let boatMarker = null;
+    let boatHeading = null;                // v1.9.3: hướng đi của tàu (độ, 0 = Bắc), null = chưa xác định
+    let headingAnchor = null;              // v1.9.3: điểm mốc để tính hướng khi GPS không trả về heading
     let watchId = null;
     let lastRealGpsPos = null;
     let centerOnNextGps = false;
@@ -2211,8 +2243,9 @@
       return nearestFeature;
     }
 
-    // v1.9.2: Vùng đệm trong pipelines-data.js đã bỏ phần trong đất liền (cong-cu/cat_phan_dat_lien.py): khu tiếp bờ
-    //  Long Hải / Cà Mau cắt theo đường bờ Sentinel-2 lùi 100 m / 300 m; nơi khác lùi 1.000 m so với GSHHG.
+    // v1.9.4: Vùng đệm trong pipelines-data.js đã bỏ phần trong đất liền (cong-cu/cat_phan_dat_lien.py): khu tiếp bờ
+    //  Long Hải cắt sát đường bờ (đường bờ Sentinel-2 lùi vào 100 m theo đối chiếu của người dùng), Cà Mau lùi 300 m;
+    //  nơi khác lùi 1.000 m so với GSHHG.
     //  Đường tim tuyến ống không cắt (kết thúc tại điểm tiếp bờ chính thức). sea_coordinates (nếu có) vẫn được hỗ trợ.
     function seaLatLngsOf(feature) {
       const sc = feature.properties && feature.properties.sea_coordinates;
@@ -2403,6 +2436,48 @@
       return 0;
     }
 
+    // v1.9.3: BIỂU TƯỢNG TÀU – hình tàu nhìn từ trên xuống, mũi tàu chỉ hướng đi (Bắc khi chưa rõ hướng)
+    const BOAT_HULL_D = 'M16 2.5C20.6 7.6 22.6 12.6 22.6 19.5V27.2C22.6 28.6 21.7 29.5 20.3 29.5H11.7C10.3 29.5 9.4 28.6 9.4 27.2V19.5C9.4 12.6 11.4 7.6 16 2.5Z';
+    const BOAT_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true">'
+      + '<line class="boat-course-halo" x1="16" y1="1" x2="16" y2="-13"/><line class="boat-course" x1="16" y1="1" x2="16" y2="-13"/>'
+      + '<path class="boat-halo" d="' + BOAT_HULL_D + '"/><path class="boat-hull" d="' + BOAT_HULL_D + '"/>'
+      + '<rect class="boat-cabin" x="12.4" y="16.5" width="7.2" height="8" rx="1.5"/>'
+      + '<line class="boat-bow" x1="16" y1="6.5" x2="16" y2="13"/></svg>';
+    function makeBoatIcon() {
+      return L.divIcon({ className: 'boat-icon' + (boatHeading === null ? ' no-heading' : ''), iconSize: [46, 46], iconAnchor: [23, 23],
+        html: `<div class="boat-wrap"><div class="boat-pulse"></div><div class="boat-pulse p2"></div>`
+          + `<div class="boat-rot" style="transform:rotate(${boatHeading || 0}deg)">${BOAT_SVG}</div></div>` });
+    }
+    function setBoatVisual(stale) {
+      if (!boatMarker) return;
+      const el = boatMarker.getElement();
+      if (!el) return;
+      el.classList.toggle('boat-stale', !!stale);
+      el.classList.toggle('no-heading', boatHeading === null);   // chưa rõ hướng: ẩn vạch hướng đi
+      const rot = el.querySelector('.boat-rot');
+      if (rot) rot.style.transform = `rotate(${boatHeading || 0}deg)`;
+    }
+    function bearingDeg(lat1, lng1, lat2, lng2) {
+      const toR = Math.PI / 180, p1 = lat1 * toR, p2 = lat2 * toR, dl = (lng2 - lng1) * toR;
+      const y = Math.sin(dl) * Math.cos(p2);
+      const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+      return (Math.atan2(y, x) / toR + 360) % 360;
+    }
+    // Ưu tiên hướng do GPS trả về khi tàu đang chạy (≥ ~1 hải lý/h); nếu không có thì tính từ điểm mốc khi tàu đã
+    // dịch chuyển đủ xa (≥ 20 m và ≥ sai số GPS) để tránh mũi tàu xoay lung tung khi đứng yên. Đứng yên: giữ hướng cũ.
+    function updateBoatHeading(lat, lng, gpsHeading, speedMs, accuracyM) {
+      if (typeof gpsHeading === 'number' && isFinite(gpsHeading) && speedMs >= 0.5) {
+        boatHeading = ((gpsHeading % 360) + 360) % 360; headingAnchor = { lat, lng }; return;
+      }
+      if (!headingAnchor) { headingAnchor = { lat, lng }; return; }
+      const acc = (typeof accuracyM === 'number' && isFinite(accuracyM) && accuracyM > 0) ? accuracyM : 10;
+      const movedM = haversineKm(headingAnchor.lat, headingAnchor.lng, lat, lng) * 1000;
+      if (movedM >= Math.max(20, Math.min(acc, 60))) {
+        boatHeading = bearingDeg(headingAnchor.lat, headingAnchor.lng, lat, lng);
+        headingAnchor = { lat, lng };
+      }
+    }
+
     // 6. Cập nhật vị trí tàu, đo khoảng cách tới tuyến gần nhất & hiển thị cảnh báo trực quan (không phát âm thanh)
     function updatePosition(lat, lng, speedMs = 0, panMap = true) {
       const safeSpeed = (typeof speedMs === 'number' && isFinite(speedMs) && speedMs > 0) ? speedMs : 0;
@@ -2419,13 +2494,16 @@
       document.getElementById('val-coords').classList.remove('stale');
 
       if (!boatMarker) {
-        boatMarker = L.circleMarker([lat, lng], {
-          radius: 9, color: '#fff', weight: 3, fillColor: '#38bdf8', fillOpacity: 1
+        if (!map.getPane('boatPane')) {            // v1.9.5: lớp riêng cho tàu, nằm trên các điểm mốc, dưới popup
+          const bp = map.createPane('boatPane'); bp.style.zIndex = 650; bp.style.pointerEvents = 'none';
+        }
+        boatMarker = L.marker([lat, lng], {
+          icon: makeBoatIcon(), interactive: false, keyboard: false, pane: 'boatPane'
         }).addTo(map);
       } else {
         boatMarker.setLatLng([lat, lng]);
-        boatMarker.setStyle({ fillColor: '#38bdf8', color: '#fff', dashArray: null });
       }
+      setBoatVisual(false);
       if (panMap) map.panTo([lat, lng]);
 
       if (!pipelineLines.length) return;
@@ -2571,6 +2649,7 @@
       cachedGeoPermState = 'granted';
       const ts = (typeof pos.timestamp === 'number' && isFinite(pos.timestamp)) ? pos.timestamp : Date.now();
       const spd = resolveEffectiveSpeedMs(lat, lng, pos.coords.speed, ts, pos.coords.accuracy);
+      updateBoatHeading(lat, lng, pos.coords.heading, spd, pos.coords.accuracy);
       prevGpsFix = { lat, lng, ts, accuracy: pos.coords.accuracy };
       lastRealGpsPos = { lat, lng, speed: spd };
       lastFixTs = Date.now();
@@ -2687,7 +2766,7 @@
       if (lblCoords) lblCoords.innerText = `🚢 Tàu của bạn – CŨ (${formatAge(age)} trước)`;
       document.getElementById('val-coords').classList.add('stale');
       document.getElementById('val-speed').innerText = '-- hải lý/h';
-      if (boatMarker) boatMarker.setStyle({ fillColor: '#94a3b8', color: '#f59e0b', dashArray: '3,3' });
+      setBoatVisual(true);
     }
     // v1.6: TIẾT KIỆM PIN KHI CHẠY NỀN
     // Khi ứng dụng bị ẩn (tắt màn hình, chuyển ứng dụng khác, về màn hình chính): DỪNG HẲN luồng GPS

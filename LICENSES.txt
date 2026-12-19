@@ -1,4 +1,4 @@
-GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.9.2)
+GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.9.5)
 
 Ứng dụng phi lợi nhuận, phục vụ cảnh báo an toàn hành lang tuyến ống dẫn khí biển.
 Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức. Không dùng để dẫn đường.
@@ -20,6 +20,7 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
 - (v1.9.2) Đường bờ khu tiếp bờ Vũng Tàu–Long Hải (107,10–107,30°E) và Cà Mau (104,76–104,88°E,
   9,19–9,29°N): tách tự động từ ảnh Sentinel-2 cloudless 2016 (EOX IT Services GmbH, CC BY 4.0,
   "Contains modified Copernicus Sentinel data 2016"), thay đường bờ GSHHG trong dải ven bờ ±1,2 km.
+  Riêng đoạn bờ Long Hải có hành lang 02 hải lý: lùi vào trong 100 m theo đối chiếu của người dùng (v1.9.4).
   Đây là sản phẩm phái sinh – đã ghi nguồn trên bản đồ. Không sao chép, không lấy theo Google Maps/Earth.
   Dữ liệu và công cụ tái tạo: cong-cu/hieu_chinh_duong_bo.py, cong-cu/du-lieu/.
 
