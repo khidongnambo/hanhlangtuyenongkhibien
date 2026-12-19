@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pvgas-pipeline-map-v1.10.1'; // v1.10.1: mọi tệp cùng một cấp (không thư mục con) – đổi tên để máy đã cài tải lại
+const CACHE_NAME = 'pvgas-pipeline-map-v1.0'; // PHIÊN BẢN 1.0 – PHÁT HÀNH CHÍNH THỨC. Mỗi lần cập nhật phải đổi tên này (cùng APP_VERSION) để máy đã cài tải bản mới
 const S2_CACHE_NAME = 'pvgas-s2-tiles-v1'; // kho đệm ô ảnh vệ tinh (giữ qua các lần cập nhật)
 const MAX_S2_TILES = 600;                  // ~600 ô x 15–30 KB ≈ 10–18 MB
 let s2CorsBlocked = false;

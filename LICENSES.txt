@@ -1,4 +1,4 @@
-GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.10.1)
+GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.0)
 
 Ứng dụng phi lợi nhuận, phục vụ cảnh báo an toàn hành lang tuyến ống dẫn khí biển.
 Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức. Không dùng để dẫn đường.
@@ -6,7 +6,7 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
 1. THƯ VIỆN MÃ NGUỒN
 - Leaflet 1.9.4 – BSD 2-Clause License. © Volodymyr Agafonkin, © CloudMade. https://leafletjs.com
   (đóng gói kèm ứng dụng: leaflet.js, leaflet.css, leaflet-layers*.png; giấy phép: leaflet-LICENSE.txt)
-- Từ v1.9.9 không còn dùng Turf.js (khoảng cách tính bằng hàm tự viết).
+- Không dùng thư viện bên thứ ba nào khác; khoảng cách, phương vị tính bằng mã tự viết.
 
 2. BẢN ĐỒ NỀN PV GAS – MẶC ĐỊNH, CHẠY OFFLINE (basemap-data.js)
 - Đường bờ, đảo: GSHHG (Global Self-consistent, Hierarchical, High-resolution Geography Database),
@@ -18,17 +18,14 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
   Admin 0 – Countries, phiên bản góc nhìn Việt Nam (ne_10m_admin_0_countries_vnm) – phạm vi công cộng.
 - Dữ liệu được cắt theo khung 101,5–119,0°E, 5,0–24,0°N; đơn giản hóa ~28 m trong vùng
   102,5–110,6°E, 6–12°N và ~130 m ở phần còn lại.
-- (v1.9.2) Đường bờ khu tiếp bờ Vũng Tàu–Long Hải (107,10–107,30°E) và Cà Mau (104,76–104,88°E,
+- Đường bờ khu tiếp bờ Vũng Tàu–Long Hải (107,10–107,30°E) và Cà Mau (104,76–104,88°E,
   9,19–9,29°N): tách tự động từ ảnh Sentinel-2 cloudless 2016 (EOX IT Services GmbH, CC BY 4.0,
   "Contains modified Copernicus Sentinel data 2016"), thay đường bờ GSHHG trong dải ven bờ ±1,2 km.
-  Riêng đoạn bờ Long Hải có hành lang 02 hải lý: lùi vào trong 100 m theo đối chiếu của người dùng (v1.9.4).
+  Riêng đoạn bờ Long Hải có hành lang 02 hải lý: lùi vào trong 100 m theo đối chiếu trực quan của Chi nhánh Khí Đông Nam Bộ.
   Đây là sản phẩm phái sinh – đã ghi nguồn trên bản đồ. Không sao chép, không lấy theo Google Maps/Earth.
   Dữ liệu và công cụ tái tạo: cong-cu/hieu_chinh_duong_bo.py, cong-cu/du-lieu/.
 
 3. DỊCH VỤ BẢN ĐỒ TRỰC TUYẾN
-- Từ v1.5 đã bỏ lớp ký hiệu phao tiêu OpenSeaMap (và kho đệm ô phao tiêu trên máy người dùng).
-- Từ v1.3 đã bỏ lớp GEBCO Web Map Service (dịch vụ không trả giá trị độ sâu theo điểm – đã thử
-  GetFeatureInfo ngày 19/12/2026) và chức năng độ sâu tại con trỏ.
 - Ảnh vệ tinh Sentinel-2 cloudless 2016 – EOX IT Services GmbH, giấy phép Creative Commons
   Attribution 4.0 (CC BY 4.0). Ghi nguồn: "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services
   GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)". Không cần khóa API.
@@ -36,8 +33,8 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
   mại) và chỉ tải ảnh trong 04 khung ven bờ Việt Nam, tối đa zoom 14.
   LƯU Ý: nên xác nhận với EOX (cloudless@eox.at) việc dùng điểm cung cấp ô ảnh miễn phí
   tiles.maps.eox.at cho ứng dụng phi lợi nhuận do doanh nghiệp vận hành.
-- Từ v1.1 đã bỏ hai lớp Esri World Street Map và World Imagery (dịch vụ ô bản đồ đời cũ, không có
-  tài khoản ArcGIS; không thể hiện Hoàng Sa, Trường Sa).
+- Đã đánh giá và KHÔNG sử dụng: Esri World Street Map / World Imagery (cần tài khoản ArcGIS; không thể hiện
+  Hoàng Sa, Trường Sa), GEBCO Web Map Service (không trả giá trị độ sâu theo điểm), OpenSeaMap (phao tiêu).
 - Không dùng bản đồ nền dựng từ dữ liệu OpenStreetMap (OSM, CARTO, Protomaps...) vì dữ liệu OSM ghi
   tên và ranh giới hành chính Trung Quốc tại quần đảo Hoàng Sa (kiểm tra ngày 19/12/2026).
 
@@ -49,7 +46,7 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
 - Thuộc Chi nhánh Khí Đông Nam Bộ – Tổng Công ty Khí Việt Nam (PV GAS).
 
 6. VĂN BẢN PHÁP LUẬT TRÍCH DẪN TRONG POPUP TUYẾN ỐNG
-- Điểm c, điểm d khoản 2 Điều 9 (trích nguyên văn) và Điều 5 (chỉ dẫn trong dòng căn cứ, từ v1.4 không trích nội dung)
+- Điểm c, điểm d khoản 2 Điều 9 (trích nguyên văn) và Điều 5 (chỉ dẫn trong dòng căn cứ, không trích nội dung)
   Nghị định số 99/2020/NĐ-CP ngày 26/08/2020 của Chính phủ quy định xử phạt
   vi phạm hành chính trong lĩnh vực dầu khí, kinh doanh xăng dầu và khí (hiệu lực từ 11/10/2020; đã được sửa đổi, bổ sung
   bởi Nghị định 17/2022/NĐ-CP). Trích nguyên văn, đối chiếu ngày 19/12/2026.

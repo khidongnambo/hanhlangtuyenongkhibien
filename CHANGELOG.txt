@@ -1,3 +1,41 @@
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN 1.0 (20/12/2026) – PHÁT HÀNH CHÍNH THỨC
+Tên ứng dụng: Tuyến Ống Khí Biển
+Địa chỉ: https://khidongnambo.github.io/hanhlangtuyenongkhibien/
+Đơn vị quản lý: Chi nhánh Khí Đông Nam Bộ – Tổng Công ty Khí Việt Nam (PV GAS)
+
+CHỨC NĂNG
+1. Bản đồ 09 tuyến ống dẫn khí biển, Vùng an toàn 500m và Hành lang an toàn 02 hải lý; tên điểm/mốc công bố,
+   điểm KP công bố, cọc KP chia đều; nhãn chủ quyền Hoàng Sa, Trường Sa (Việt Nam), Biển Đông.
+2. Cảnh báo theo vị trí GPS của tàu, tính liên tục khoảng cách tới đường tim tuyến ống gần nhất:
+   An toàn (xanh) – Hành lang 02 hải lý ≤ 3.704 m (vàng) – Vùng an toàn 500m (đỏ) – Mất tín hiệu GPS (xám).
+   Độ chính xác tính khoảng cách đã kiểm chứng: sai lệch ≤ 5 m (thực tế 0,1–2,7 m).
+3. Biểu tượng tàu xoay theo hướng đi, vòng sóng đổi màu và nhịp theo mức cảnh báo; chế độ Đêm.
+4. Nút SOS gợi ý đúng đường dây nóng của đơn vị quản lý tuyến gần nhất + danh bạ trực ban 24/7.
+5. Popup tuyến ống: quy định cấm thả neo, mức phạt 100–200 triệu đồng (điểm c, d khoản 2 Điều 9
+   Nghị định 99/2020/NĐ-CP).
+6. Chạy hoàn toàn khi không có mạng sau lần mở đầu (bản đồ nền PV GAS đóng gói sẵn, toàn bộ thư viện kèm theo);
+   ảnh vệ tinh ven bờ Sentinel-2 khi có mạng; đo khoảng cách – phương vị; tọa độ WGS84 (DMS / độ thập phân).
+7. Tiết kiệm pin: tạm dừng GPS khi chạy nền, tự bật lại khi mở. Khóa phóng to trang (chỉ bản đồ được phóng).
+8. Hướng dẫn trong ứng dụng: Sử dụng (11 mục), cài đặt iOS / Android, mở trên Google Maps.
+
+CHẤT LƯỢNG
+- Bộ kiểm thử tự động 29 mục (cong-cu/kiem-thu): 29/29 đạt trên gói phát hành.
+- Lighthouse (điện thoại, 4G chậm giả lập): Hiệu năng 70, Khả năng tiếp cận 94, Thực hành tốt 96, SEO 100.
+- Dung lượng tải lần đầu ~560 KB (nén); 23 tệp, không phụ thuộc máy chủ bên ngoài.
+
+GIỚI HẠN ĐÃ BIẾT
+- Ứng dụng web không cảnh báo khi tắt màn hình hoặc chạy nền – cần giữ màn hình mở khi hoạt động gần tuyến ống.
+- Độ chính xác phụ thuộc GPS điện thoại. Đường bờ bản đồ nền chỉ để định hướng (ngoài khu tiếp bờ Long Hải,
+  Cà Mau có thể lệch hàng trăm mét). Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức.
+- Khi Nghị định thay thế Nghị định 99/2020/NĐ-CP được ban hành, phải cập nhật nội dung popup.
+
+CẬP NHẬT VỀ SAU: đổi đồng thời APP_VERSION + nhãn phiên bản (index.html) và CACHE_NAME (sw.js), chạy bộ kiểm thử,
+tải đè các tệp đã thay đổi cùng sw.js lên GitHub.
+
+========================================================================
+PHỤ LỤC – NHẬT KÝ PHÁT TRIỂN TRƯỚC PHÁT HÀNH (các bản thử nghiệm nội bộ, đánh số v1.1 – v1.10.1)
+========================================================================
+
 BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.10.1 (20/12/2026)
 
 THAY ĐỔI SO VỚI v1.10.0
