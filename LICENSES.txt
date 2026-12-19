@@ -1,4 +1,4 @@
-GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.2)
+GIẤY PHÉP VÀ NGUỒN DỮ LIỆU – BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS (v1.5)
 
 Ứng dụng phi lợi nhuận, phục vụ cảnh báo an toàn hành lang tuyến ống dẫn khí biển.
 Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải chính thức. Không dùng để dẫn đường.
@@ -19,16 +19,9 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
   102,5–110,6°E, 6–12°N và ~130 m ở phần còn lại.
 
 3. DỊCH VỤ BẢN ĐỒ TRỰC TUYẾN
-- GEBCO Web Map Service – GEBCO Compilation Group, GEBCO Grid. Lưới GEBCO thuộc phạm vi công cộng.
-  Không dùng để dẫn đường hoặc cho mục đích an toàn trên biển. Việc sử dụng không hàm ý GEBCO, IHO
-  hay IOC xác nhận ứng dụng này. https://www.gebco.net
-- OpenSeaMap (ký hiệu phao tiêu) – © OpenSeaMap & OpenStreetMap contributors. Dữ liệu: ODbL;
-  ô bản đồ: CC BY-SA 2.0. https://www.openseamap.org – https://www.openstreetmap.org/copyright
-  Ứng dụng chỉ tải ô phao tiêu trong vùng tác nghiệp 103,8–109,3°E, 6,6–10,8°N.
-- Độ sâu tại con trỏ (v1.2, khi bật lớp GEBCO): tra offline từ vùng độ sâu Natural Earth trong basemap-data.js
-  (< 200 / 200–1.000 / 1.000–2.000 / 2.000–3.000 / 3.000–4.000 / > 4.000 m). Dịch vụ GEBCO WMS không trả giá trị
-  độ sâu theo điểm (đã thử GetFeatureInfo ngày 19/12/2026). Có sẵn cơ chế đọc lưới độ sâu GEBCO đóng gói
-  (depth-data.js) khi đơn vị cung cấp tệp lưới GEBCO cho vùng tác nghiệp.
+- Từ v1.5 đã bỏ lớp ký hiệu phao tiêu OpenSeaMap (và kho đệm ô phao tiêu trên máy người dùng).
+- Từ v1.3 đã bỏ lớp GEBCO Web Map Service (dịch vụ không trả giá trị độ sâu theo điểm – đã thử
+  GetFeatureInfo ngày 19/12/2026) và chức năng độ sâu tại con trỏ.
 - Ảnh vệ tinh Sentinel-2 cloudless 2016 – EOX IT Services GmbH, giấy phép Creative Commons
   Attribution 4.0 (CC BY 4.0). Ghi nguồn: "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services
   GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)". Không cần khóa API.
@@ -47,3 +40,11 @@ Không thay thế hải đồ điện tử (ENC) và thiết bị hàng hải ch
 
 5. DỮ LIỆU TUYẾN ỐNG (pipelines-data.js)
 - Thuộc Chi nhánh Khí Đông Nam Bộ – Tổng Công ty Khí Việt Nam (PV GAS).
+
+6. VĂN BẢN PHÁP LUẬT TRÍCH DẪN TRONG POPUP TUYẾN ỐNG
+- Điểm c, điểm d khoản 2 Điều 9 (trích nguyên văn) và Điều 5 (chỉ dẫn trong dòng căn cứ, từ v1.4 không trích nội dung)
+  Nghị định số 99/2020/NĐ-CP ngày 26/08/2020 của Chính phủ quy định xử phạt
+  vi phạm hành chính trong lĩnh vực dầu khí, kinh doanh xăng dầu và khí (hiệu lực từ 11/10/2020; đã được sửa đổi, bổ sung
+  bởi Nghị định 17/2022/NĐ-CP). Trích nguyên văn, đối chiếu ngày 19/12/2026.
+- LƯU Ý: Bộ Công Thương đã trình Chính phủ dự thảo Nghị định thay thế Nghị định 99/2020/NĐ-CP (tháng 8/2026).
+  Khi nghị định mới được ban hành, phải cập nhật nội dung popup.

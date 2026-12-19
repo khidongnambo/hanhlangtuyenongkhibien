@@ -1,3 +1,54 @@
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.6 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.5 – TIẾT KIỆM PIN KHI CHẠY NỀN
+- Ứng dụng bị ẩn (tắt màn hình, chuyển ứng dụng, về màn hình chính, đóng tab): dừng hẳn luồng GPS (clearWatch),
+  dừng bộ đếm kiểm tra tín hiệu 5 giây, bỏ qua lần hỏi lại GPS đang chờ, dừng hiệu ứng nhấp nháy.
+- Mở lại ứng dụng: tự bật lại GPS (không cần chạm, quyền vị trí đã cấp), hỏi vị trí ngay, chờ tối đa 25 giây
+  rồi mới đánh giá mất tín hiệu; khôi phục cả khi trình duyệt phục hồi trang từ bộ nhớ (pageshow).
+- Lưu ý: ứng dụng web không chạy cảnh báo được khi ở nền, nên GPS nền trước đây chỉ gây tốn pin.
+- Hiển thị "Phiên bản v1.6". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.6.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.5 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.4
+- Bỏ lớp "Phao tiêu hàng hải (OpenSeaMap)": gỡ lớp phủ, ghi nguồn, câu miễn trừ; service worker không còn lưu
+  đệm ô phao tiêu và tự xóa kho đệm ô cũ (pvgas-tiles-v1) trên máy đã cài.
+- Sửa cảnh báo "MẤT TÍN HIỆU GPS" báo sai khi tàu đứng yên / máy để một chỗ:
+  + Nguyên nhân: khi vị trí không đổi, trình duyệt có thể không gửi vị trí mới; bản cũ coi 45 giây im lặng là mất GPS.
+  + Cách mới (2 bước): im lặng >= 30 giây -> ứng dụng tự hỏi lại GPS (getCurrentPosition, không cần chạm).
+    Có vị trí mới -> giữ nguyên cảnh báo vùng, không báo mất tín hiệu. Chỉ báo MẤT TÍN HIỆU GPS khi lần hỏi lại
+    thất bại (lỗi vị trí / quá 20–25 giây không trả lời / chỉ trả vị trí cũ hơn 2 phút) VÀ đã im lặng >= 60 giây.
+  + Mở lại màn hình / quay lại ứng dụng: khởi động lại luồng GPS, hỏi lại ngay, chờ tối đa 25 giây rồi mới đánh giá
+    (không còn báo mất tín hiệu tức thì do trình duyệt tạm dừng GPS khi ẩn).
+  + Khi ứng dụng đang ẩn không đánh giá mất tín hiệu.
+- Hiển thị "Phiên bản v1.5". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.5.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.4 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.3
+- Popup tuyến ống: bỏ đoạn trích nội dung Điều 5 Nghị định 99/2020/NĐ-CP; giữ khung phạt khoản 2, điểm c, điểm d
+  khoản 2 Điều 9 và dòng căn cứ.
+- Hiển thị "Phiên bản v1.4". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.4.
+
+========================================================================
+
+BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.3 (19/12/2026)
+
+THAY ĐỔI SO VỚI v1.2
+- Bỏ giới hạn vùng xem (maxBounds) và giới hạn thu nhỏ (minZoom 5): kéo, thu phóng bản đồ tự do.
+  Ngoài khung 101,5–119,0°E, 5,0–24,0°N bản đồ nền PV GAS không có dữ liệu (nền xanh trơn).
+- Bỏ lớp GEBCO Web Map (không trả được giá trị độ sâu) và dòng "≋ Độ sâu" ở ô tọa độ con trỏ.
+  Menu bản đồ nền còn 02 lựa chọn: Bản đồ nền PV GAS / Ảnh vệ tinh ven bờ (Sentinel-2).
+- Popup tuyến ống: trích nguyên văn khung phạt khoản 2, điểm c và điểm d khoản 2 Điều 9, Điều 5 Nghị định
+  99/2020/NĐ-CP; bỏ cách tách dòng riêng mức phạt tổ chức / cá nhân. Khung trích dẫn tự cuộn khi màn hình thấp.
+- Hiển thị "Phiên bản v1.3". Tên bộ nhớ đệm: pvgas-pipeline-map-v1.3.
+
+========================================================================
+
 BẢN ĐỒ TUYẾN ỐNG DẪN KHÍ BIỂN PV GAS – PHIÊN BẢN v1.2 (19/12/2026)
 
 THAY ĐỔI SO VỚI v1.1

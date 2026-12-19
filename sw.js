@@ -1,8 +1,5 @@
-const CACHE_NAME = 'pvgas-pipeline-map-v1.2'; // v1.2: thanh cảnh báo cố định (iOS 26), độ sâu tại con trỏ, nhãn "Tàu của bạn" – đổi tên để máy đã cài tải lại
-const TILE_CACHE_NAME = 'pvgas-tiles-v1';
-const MAX_TILE_ENTRIES = 150;
+const CACHE_NAME = 'pvgas-pipeline-map-v1.6'; // v1.6: dừng GPS khi chạy nền để tiết kiệm pin – đổi tên để máy đã cài tải lại
 const NAV_TIMEOUT_MS = 3500;
-let seamarkCorsBlocked = false; // ghi nhớ khi máy chủ OpenSeaMap không hỗ trợ CORS -> không thử lại, tránh tải 2 lần
 
 const CORE_ASSETS = [
   './',
@@ -22,17 +19,6 @@ const CDN_ASSETS = [
   'https://unpkg.com/leaflet@1.9.4/dist/images/layers-2x.png',
   'https://unpkg.com/@turf/turf@6/turf.min.js'
 ];
-
-async function trimTileCache() {
-  try {
-    const cache = await caches.open(TILE_CACHE_NAME);
-    const keys = await cache.keys();
-    if (keys.length > MAX_TILE_ENTRIES) {
-      const excess = keys.length - MAX_TILE_ENTRIES;
-      await Promise.all(keys.slice(0, excess).map((k) => cache.delete(k)));
-    }
-  } catch (e) {}
-}
 
 function fetchWithTimeout(request, ms) {
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -79,7 +65,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && k !== TILE_CACHE_NAME)
+          .filter((k) => k !== CACHE_NAME) // v1.5: xóa cả kho đệm ô phao tiêu cũ (pvgas-tiles-v1)
           .map((k) => caches.delete(k))
       )
     )
@@ -109,38 +95,6 @@ self.addEventListener('fetch', (event) => {
           return networkRes;
         })
         .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
-    );
-    return;
-  }
-
-  // Ô phao tiêu OpenSeaMap: lưu vào kho đệm riêng có giới hạn 150 ô (tránh đầy bộ nhớ iOS Safari)
-  if (reqUrl.includes('tiles.openseamap.org')) {
-    event.respondWith(
-      caches.open(TILE_CACHE_NAME).then((tileCache) =>
-        tileCache.match(event.request).then((cached) => {
-          if (cached) return cached;
-          // v1.0: thẻ <img> của Leaflet gửi yêu cầu no-cors -> phản hồi "opaque" (status 0) không lưu được.
-          // Thử tải lại bằng chế độ CORS để có phản hồi đọc được và lưu đệm; nếu máy chủ không cho CORS
-          // thì quay về yêu cầu gốc (vẫn hiển thị ô, chỉ không lưu đệm).
-          if (seamarkCorsBlocked) {
-            return fetch(event.request).catch(() => new Response('', { status: 204 }));
-          }
-          return fetch(new Request(reqUrl, { mode: 'cors', credentials: 'omit' }))
-            .then((corsRes) => {
-              if (corsRes && corsRes.ok) {
-                tileCache.put(reqUrl, corsRes.clone()).then(trimTileCache).catch(() => {});
-                return corsRes;
-              }
-              return fetch(event.request);
-            })
-            .catch(() => {
-              // Lỗi khi đang có mạng = máy chủ chặn CORS; khi mất mạng thì không đánh dấu
-              if (self.navigator && self.navigator.onLine) seamarkCorsBlocked = true;
-              return fetch(event.request);
-            })
-            .catch(() => new Response('', { status: 204 }));
-        })
-      )
     );
     return;
   }
