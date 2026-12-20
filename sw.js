@@ -14,7 +14,7 @@ const CORE_ASSETS = [
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-maskable-512.png',
-  // thư viện bản đồ đóng gói kèm + ảnh hướng dẫn (v1.10.1: cùng cấp thư mục gốc, không thư mục con)
+  // thư viện bản đồ đóng gói kèm + ảnh hướng dẫn (cùng cấp thư mục gốc, không thư mục con)
   './leaflet.js',
   './leaflet.css',
   './leaflet-layers.png',
@@ -63,7 +63,7 @@ function fetchWithTimeout(request, ms) {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);   // v1.9.9: mọi tệp cốt lõi cùng nguồn – cài đặt thành công là chạy offline đầy đủ
+      await cache.addAll(CORE_ASSETS);   // mọi tệp cốt lõi cùng nguồn – cài đặt thành công là chạy offline đầy đủ
     })
   );
   self.skipWaiting();
@@ -108,7 +108,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // v1.7: Ô ảnh vệ tinh Sentinel-2 (EOX): ưu tiên bộ đệm trên máy; tải mới bằng CORS để lưu được (tối đa 600 ô).
+  // Ô ảnh vệ tinh Sentinel-2 (EOX): ưu tiên bộ đệm trên máy; tải mới bằng CORS để lưu được (tối đa 600 ô).
   // Bỏ tham số "?r=1" (tải lại khi lỗi) khỏi khóa lưu đệm. Lỗi mạng -> trả lỗi để ứng dụng biết mà xử lý.
   if (reqUrl.includes('tiles.maps.eox.at/')) {
     const key = reqUrl.replace(/[?&]r=1$/, '');
