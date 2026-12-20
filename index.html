@@ -90,16 +90,22 @@
     html, body { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     button, a, input, label, .hud-box, #controls, #bottom-dock, .modal-sheet, .guide-tab { touch-action: manipulation; }
     /* biểu tượng tàu NỔI BẬT (cỡ vừa 40 px) – thân vàng viền xanh đen + quầng trắng, vòng sóng lan tỏa, vạch hướng đi */
+    /* Lưới kinh – vĩ tuyến WGS84: nhãn ở mép bản đồ */
+    .grid-label { background: transparent; border: none; pointer-events: none; }
+    .grid-label span { position: absolute; white-space: nowrap; font: 600 10px/1 Arial, sans-serif; color: #1e3a5f;
+      text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; }
+    .grid-label.lat span { right: 4px; transform: translateY(-50%); }
+    .grid-label.lng span { transform: translateX(-50%); top: 0; }
     .boat-icon { background: transparent; border: none; overflow: visible; }
-    .boat-icon .boat-wrap { position: relative; width: 40px; height: 40px; }
-    .boat-icon .boat-pulse { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px;
-      border-radius: 50%; border: 3px solid #f59e0b; background: rgba(250, 204, 21, .28); pointer-events: none;
+    .boat-icon .boat-wrap { position: relative; width: 20px; height: 20px; }
+    .boat-icon .boat-pulse { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+      border-radius: 50%; border: 2px solid #f59e0b; background: rgba(250, 204, 21, .28); pointer-events: none;
       animation: boatPulse 1.6s ease-out infinite; }
     .boat-icon .boat-pulse.p2 { animation-delay: .8s; }
     @keyframes boatPulse { 0% { transform: scale(.55); opacity: .95; } 100% { transform: scale(2.1); opacity: 0; } }
-    .boat-icon .boat-rot { position: absolute; left: 0; top: 0; width: 40px; height: 40px; transition: transform .4s ease-out;
+    .boat-icon .boat-rot { position: absolute; left: 0; top: 0; width: 20px; height: 20px; transition: transform .4s ease-out;
       filter: drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
-    .boat-icon svg { width: 40px; height: 40px; display: block; overflow: visible; }
+    .boat-icon svg { width: 20px; height: 20px; display: block; overflow: visible; }
     .boat-icon .boat-halo { fill: none; stroke: #ffffff; stroke-width: 4.2; stroke-linejoin: round; }
     .boat-icon .boat-hull { fill: #facc15; stroke: #0f172a; stroke-width: 1.6; stroke-linejoin: round; }
     .boat-icon .boat-cabin { fill: #0f172a; }
@@ -1016,7 +1022,7 @@
               <span class="guide-step-num usage">6</span>
               <div class="guide-step-title">Lớp bản đồ</div>
             </div>
-            <div class="guide-step-desc">Chạm biểu tượng <b>lớp bản đồ</b> (góc trên bên phải, phía trên nút Google Maps) để chọn nền: <b>Bản đồ nền PV GAS</b> (chạy cả khi không có mạng) hoặc <b>Ảnh vệ tinh ven bờ (Sentinel-2)</b> (cần mạng, phóng to tối đa mức 14; lỗi mạng sẽ tự chuyển về nền PV GAS). Có thể bật/tắt: tim 09 tuyến ống, vùng an toàn 500m, hành lang 02 hải lý, tên điểm/mốc công bố, điểm KP công bố, cọc KP chia đều.</div>
+            <div class="guide-step-desc">Chạm biểu tượng <b>lớp bản đồ</b> (góc trên bên phải, phía trên nút Google Maps) để chọn nền: <b>Bản đồ nền PV GAS</b> (chạy cả khi không có mạng) hoặc <b>Ảnh vệ tinh ven bờ (Sentinel-2)</b> (cần mạng, phóng to tối đa mức 14; lỗi mạng sẽ tự chuyển về nền PV GAS). Có thể bật/tắt: tim 09 tuyến ống, vùng an toàn 500m, hành lang 02 hải lý, tên điểm/mốc công bố, điểm KP công bố, cọc KP chia đều và <b>lưới kinh – vĩ tuyến WGS84</b> (mặc định tắt, tự bật khi cần; nhãn vĩ độ ở mép phải, kinh độ ở mép trên; chạy được khi không có mạng).</div>
           </div>
           <div class="guide-step">
             <div class="guide-step-head">
@@ -2023,6 +2029,51 @@
     const layerKPOfficial = L.layerGroup();
     const layerKPCalc = L.layerGroup();
 
+    // LƯỚI KINH – VĨ TUYẾN WGS84 – tính và vẽ trên máy theo vùng đang xem, chạy 100% không cần mạng.
+    const gridPane = map.createPane('gridPane');
+    gridPane.style.zIndex = 380;                 // trên bản đồ nền, dưới vùng đệm và tuyến ống
+    gridPane.style.pointerEvents = 'none';
+    const layerGrid = L.layerGroup();
+    const GRID_STEPS_MIN = [600, 300, 120, 60, 30, 20, 10, 5, 2, 1, 0.5, 0.25];   // khoảng lưới, đơn vị phút
+    function gridLabel(deg, isLat, stepMin) {
+      const hemi = isLat ? (deg >= 0 ? 'N' : 'S') : (deg >= 0 ? 'E' : 'W');
+      const totalSec = Math.round(Math.abs(deg) * 3600);
+      const d = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), sec = totalSec % 60;
+      const dd = String(d).padStart(isLat ? 2 : 3, '0');
+      if (stepMin >= 60 && m === 0) return `${dd}°${hemi}`;
+      if (stepMin >= 1 || sec === 0) return `${dd}°${String(m).padStart(2, '0')}'${hemi}`;
+      return `${dd}°${String(m).padStart(2, '0')}'${String(sec).padStart(2, '0')}"${hemi}`;
+    }
+    function drawGrid() {
+      layerGrid.clearLayers();
+      if (!map.hasLayer(layerGrid)) return;
+      const b = map.getBounds();
+      const spanMin = Math.max(b.getNorth() - b.getSouth(), (b.getEast() - b.getWest()) * 0.6) * 60;
+      let stepMin = GRID_STEPS_MIN[GRID_STEPS_MIN.length - 1];
+      for (const st of GRID_STEPS_MIN) { if (spanMin / st >= 4) { stepMin = st; break; } }
+      const step = stepMin / 60;
+      const s = Math.max(-85, b.getSouth()), n = Math.min(85, b.getNorth()), w = b.getWest(), e = b.getEast();
+      const lineOpt = { pane: 'gridPane', interactive: false, color: '#1e3a5f', weight: 1, opacity: .45 };
+      // nhãn vĩ độ ở mép phải, nhãn kinh độ ở mép trên (tránh các nút bên trái, logo và dòng ghi nguồn phía dưới)
+      const rightLng = map.containerPointToLatLng([map.getSize().x, 0]).lng;
+      const topLat = map.containerPointToLatLng([0, 6]).lat;
+      let count = 0;
+      for (let lat = Math.ceil(s / step) * step; lat <= n && count < 80; lat += step, count++) {
+        const la = Math.round(lat * 1e6) / 1e6;
+        layerGrid.addLayer(L.polyline([[la, w], [la, e]], lineOpt));
+        layerGrid.addLayer(L.marker([la, rightLng], { pane: 'gridPane', interactive: false, keyboard: false,
+          icon: L.divIcon({ className: 'grid-label lat', html: `<span>${gridLabel(la, true, stepMin)}</span>`, iconSize: [0, 0] }) }));
+      }
+      count = 0;
+      for (let lng = Math.ceil(w / step) * step; lng <= e && count < 80; lng += step, count++) {
+        const lo = Math.round(lng * 1e6) / 1e6;
+        layerGrid.addLayer(L.polyline([[s, lo], [n, lo]], lineOpt));
+        layerGrid.addLayer(L.marker([topLat, lo], { pane: 'gridPane', interactive: false, keyboard: false,
+          icon: L.divIcon({ className: 'grid-label lng', html: `<span>${gridLabel(lo, false, stepMin)}</span>`, iconSize: [0, 0] }) }));
+      }
+    }
+    map.on('moveend zoomend resize', drawGrid);
+
     const baseMaps = {
       "🗺️ Bản đồ nền PV GAS (chạy cả khi không có mạng)": offlineBaseOnly,
       "🛰️ Ảnh vệ tinh ven bờ (Sentinel-2)": satelliteBase
@@ -2033,9 +2084,14 @@
       "⚠️ Hành lang an toàn tuyến ống dẫn khí biển 02 Hải lý": layerBuf2NM,
       "📍 Tên điểm / Mốc công bố": layerStations,
       "🟨 Điểm KP công bố": layerKPOfficial,
-      "🔵 Cọc KP chia đều (5-10km)": layerKPCalc
+      "🔵 Cọc KP chia đều (5-10km)": layerKPCalc,
+      "🌐 Lưới kinh – vĩ tuyến WGS84": layerGrid
     };
     L.control.layers(baseMaps, overlayMaps, { collapsed: true }).addTo(map);
+
+    // Lưới kinh – vĩ tuyến: luôn tắt khi mở ứng dụng, người dùng tự bật trong bảng chọn lớp (không ghi nhớ)
+    map.on('overlayadd', ev => { if (ev.layer === layerGrid) drawGrid(); });
+    map.on('overlayremove', ev => { if (ev.layer === layerGrid) layerGrid.clearLayers(); });
 
     // ỔN ĐỊNH LỚP ẢNH VỆ TINH SENTINEL-2
     //  (1) Khi bật: giới hạn phóng to tối đa mức 14 = độ phân giải gốc 10 m (không vỡ hạt); tắt -> trả lại mức 18.
@@ -2555,7 +2611,7 @@
       + '<rect class="boat-cabin" x="12.4" y="16.5" width="7.2" height="8" rx="1.5"/>'
       + '<line class="boat-bow" x1="16" y1="6.5" x2="16" y2="13"/></svg>';
     function makeBoatIcon() {
-      return L.divIcon({ className: 'boat-icon' + (boatHeading === null ? ' no-heading' : ''), iconSize: [40, 40], iconAnchor: [20, 20],
+      return L.divIcon({ className: 'boat-icon' + (boatHeading === null ? ' no-heading' : ''), iconSize: [20, 20], iconAnchor: [10, 10],
         html: `<div class="boat-wrap"><div class="boat-pulse"></div><div class="boat-pulse p2"></div>`
           + `<div class="boat-rot" style="transform:rotate(${boatHeading || 0}deg)">${BOAT_SVG}</div></div>` });
     }
